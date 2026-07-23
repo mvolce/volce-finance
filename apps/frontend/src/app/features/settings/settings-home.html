@@ -1,0 +1,25 @@
+<section class="finance-page settings-page">
+  <header class="page-header"><div><span>Sistema</span><h1>Configurações</h1><p>Personalize sua experiência e gerencie seus dados locais.</p></div></header>
+  <div class="success" *ngIf="message()">{{ message() }}</div><div class="notice" *ngIf="error()">{{ error() }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <section class="card settings-section"><div><h2>Perfil</h2><p>Como você deseja ser identificado no sistema.</p></div>
+      <label>Nome do usuário<input formControlName="userName" placeholder="Seu nome"><small>Deixe vazio para usar o nome padrão.</small></label>
+    </section>
+    <section class="card settings-section"><div><h2>Aparência</h2><p>Escolha como o Volce Finance deve ser exibido.</p></div>
+      <label>Tema<select formControlName="theme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Seguir o sistema</option></select></label>
+      <label class="toggle"><input type="checkbox" formControlName="showFinancialValues"><span>Exibir valores financeiros</span></label>
+    </section>
+    <section class="card settings-section"><div><h2>Preferências</h2><p>Controle comportamentos gerais da aplicação.</p></div>
+      <label class="toggle"><input type="checkbox" formControlName="confirmDeletions"><span>Confirmar antes de exclusões</span></label>
+      <label>Transações recentes no Dashboard<input type="number" min="3" max="10" formControlName="recentTransactionsLimit"><small *ngIf="form.controls.recentTransactionsLimit.invalid">Use um valor entre 3 e 10.</small></label>
+    </section>
+    <div class="save-row"><button class="primary" type="submit">Salvar preferências</button></div>
+  </form>
+
+  <section class="card settings-section"><div><h2>Backup e restauração</h2><p>Exporte ou importe uma cópia completa dos dados.</p></div>
+    <div class="button-row"><button (click)="settings.downloadBackup()">Exportar backup</button><label class="file-button">Importar backup<input type="file" accept="application/json,.json" (change)="importFile($event)"></label><button (click)="restoreInitial()">Restaurar dados iniciais</button></div>
+  </section>
+  <section class="card settings-section danger"><div><h2>Zona de perigo</h2><p>A exclusão não poderá ser desfeita sem um backup.</p></div><button (click)="clearAll()">Apagar todos os dados</button></section>
+  <section class="card settings-section about"><div><h2>Sobre o Volce Finance</h2><p>Aplicação local para organização, planejamento e análise da sua vida financeira.</p></div><strong>Volce Finance · Dados armazenados no seu navegador</strong></section>
+</section>

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Category, FinanceStore, TransactionType } from '../../core/services/finance-store';
+import { SettingsStore } from '../../core/services/settings-store';
 
 @Component({
   selector: 'app-categories-home', standalone: true, imports: [CommonModule, ReactiveFormsModule],
@@ -9,6 +10,7 @@ import { Category, FinanceStore, TransactionType } from '../../core/services/fin
 })
 export class CategoriesHome {
   readonly store = inject(FinanceStore);
+  private readonly settings = inject(SettingsStore);
   private readonly fb = inject(FormBuilder);
   readonly editingId = signal<string | null>(null);
   readonly showForm = signal(false);
@@ -28,6 +30,7 @@ export class CategoriesHome {
     this.showForm.set(false);
   }
   remove(id: string): void {
+    if (!this.settings.confirmDeletion('Excluir esta categoria?')) return;
     if (!this.store.deleteCategory(id)) this.message.set('Esta categoria não pode ser excluída porque possui transações.');
     else this.message.set('Categoria excluída.');
   }

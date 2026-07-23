@@ -9,6 +9,7 @@ import { CategoriesHome } from './features/categories/categories-home';
 import { GoalsHome } from './features/goals/goals-home';
 import { BillsHome } from './features/bills/bills-home';
 import { ReportsHome } from './features/reports/reports-home';
+import { SettingsHome } from './features/settings/settings-home';
 
 export const routes: Routes = [
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'goals', component: GoalsHome },
       { path: 'bills', component: BillsHome },
       { path: 'reports', component: ReportsHome },
+      { path: 'settings', component: SettingsHome },
 
       {
         path: '',

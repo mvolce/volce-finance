@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Bill, BillFrequency, BillStatus, FinanceStore, TransactionType } from '../../core/services/finance-store';
+import { SettingsStore } from '../../core/services/settings-store';
 
 @Component({
   selector: 'app-bills-home',
@@ -12,6 +13,7 @@ import { Bill, BillFrequency, BillStatus, FinanceStore, TransactionType } from '
 })
 export class BillsHome {
   readonly store = inject(FinanceStore);
+  private readonly settings = inject(SettingsStore);
   private readonly fb = inject(FormBuilder);
   readonly showForm = signal(false);
   readonly editingId = signal<string | null>(null);
@@ -83,7 +85,7 @@ export class BillsHome {
     this.message.set(result.ok ? 'Conta reaberta e transação automática removida.' : result.error!);
   }
   remove(bill: Bill): void {
-    if (confirm(`Excluir a conta "${bill.description}"?`)) {
+    if (this.settings.confirmDeletion(`Excluir a conta "${bill.description}"?`)) {
       this.store.deleteBill(bill.id);
       this.message.set('Conta excluída.');
     }

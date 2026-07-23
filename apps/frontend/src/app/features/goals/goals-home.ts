@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { FinanceStore, FinancialGoal } from '../../core/services/finance-store';
+import { SettingsStore } from '../../core/services/settings-store';
 
 function nonBlank(control: AbstractControl): ValidationErrors | null {
   return typeof control.value === 'string' && control.value.trim() ? null : { blank: true };
@@ -16,6 +17,7 @@ function nonBlank(control: AbstractControl): ValidationErrors | null {
 })
 export class GoalsHome {
   readonly store = inject(FinanceStore);
+  private readonly settings = inject(SettingsStore);
   private readonly fb = inject(FormBuilder);
   readonly showForm = signal(false);
   readonly editingId = signal<string | null>(null);
@@ -53,6 +55,6 @@ export class GoalsHome {
   }
 
   remove(goal: FinancialGoal): void {
-    if (confirm(`Excluir a meta "${goal.name}"?`)) this.store.deleteGoal(goal.id);
+    if (this.settings.confirmDeletion(`Excluir a meta "${goal.name}"?`)) this.store.deleteGoal(goal.id);
   }
 }

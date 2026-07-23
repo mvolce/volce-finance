@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FinanceStore } from '../../../../core/services/finance-store';
+import { SettingsStore } from '../../../../core/services/settings-store';
 
 @Component({
   selector: 'app-dashboard-home', standalone: true, imports: [CommonModule, RouterLink],
@@ -9,6 +10,7 @@ import { FinanceStore } from '../../../../core/services/finance-store';
 })
 export class DashboardHome {
   readonly store = inject(FinanceStore);
+  readonly settings = inject(SettingsStore);
   readonly savingsRate = computed(() => this.store.income()
     ? Math.max(0, (this.store.income() - this.store.expenses()) / this.store.income() * 100) : 0);
   readonly expenseCategories = computed(() => this.store.categories()
@@ -40,5 +42,8 @@ export class DashboardHome {
     .filter(bill => bill.status === 'pending')
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     .slice(0, 5)
+  );
+  readonly recentTransactions = computed(() =>
+    this.store.transactions().slice(0, this.settings.preferences().recentTransactionsLimit)
   );
 }

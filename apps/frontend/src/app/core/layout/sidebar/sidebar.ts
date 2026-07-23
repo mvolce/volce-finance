@@ -63,7 +63,7 @@ export class Sidebar {
     {
       label: 'Configurações',
       icon: 'settings',
-      disabled: true
+      route: '/settings'
     }
   ];
 

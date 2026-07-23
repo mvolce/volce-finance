@@ -34,7 +34,5 @@ describe('Sidebar reports navigation', () => {
 
     expect(router.url).toBe('/reports');
     expect(fixture.nativeElement.querySelector('app-reports-home')).toBeTruthy();
-    const settings = fixture.nativeElement.querySelector('app-sidebar .disabled');
-    expect(settings?.textContent).toContain('Configurações');
   });
 });

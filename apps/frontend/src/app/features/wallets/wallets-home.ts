@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FinanceStore, Wallet } from '../../core/services/finance-store';
+import { SettingsStore } from '../../core/services/settings-store';
 
 @Component({
   selector: 'app-wallets-home', standalone: true, imports: [CommonModule, ReactiveFormsModule],
@@ -9,6 +10,7 @@ import { FinanceStore, Wallet } from '../../core/services/finance-store';
 })
 export class WalletsHome {
   readonly store = inject(FinanceStore);
+  private readonly settings = inject(SettingsStore);
   private readonly fb = inject(FormBuilder);
   readonly editingId = signal<string | null>(null);
   readonly showForm = signal(false);
@@ -28,6 +30,7 @@ export class WalletsHome {
     this.showForm.set(false);
   }
   remove(id: string): void {
+    if (!this.settings.confirmDeletion('Excluir esta carteira?')) return;
     if (!this.store.deleteWallet(id)) this.message.set('Esta carteira não pode ser excluída porque possui transações.');
     else this.message.set('Carteira excluída.');
   }

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FinanceStore, FinanceTransaction, TransactionType } from '../../../../core/services/finance-store';
+import { SettingsStore } from '../../../../core/services/settings-store';
 
 @Component({
   selector: 'app-transactions-home',
@@ -12,6 +13,7 @@ import { FinanceStore, FinanceTransaction, TransactionType } from '../../../../c
 })
 export class TransactionsHome {
   readonly store = inject(FinanceStore);
+  private readonly settings = inject(SettingsStore);
   private readonly fb = inject(FormBuilder);
   readonly editingId = signal<string | null>(null);
   readonly showForm = signal(false);
@@ -52,6 +54,6 @@ export class TransactionsHome {
     this.store.saveTransaction(this.form.getRawValue(), this.editingId() ?? undefined);
     this.showForm.set(false);
   }
-  remove(id: string): void { if (confirm('Excluir esta transação?')) this.store.deleteTransaction(id); }
+  remove(id: string): void { if (this.settings.confirmDeletion('Excluir esta transação?')) this.store.deleteTransaction(id); }
   setSearch(event: Event): void { this.search.set((event.target as HTMLInputElement).value); }
 }

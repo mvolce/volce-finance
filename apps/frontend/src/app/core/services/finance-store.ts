@@ -37,6 +37,7 @@ export interface Bill {
 export type BillInput = Pick<Bill, 'description' | 'type' | 'amount' | 'dueDate' | 'categoryId' | 'walletId' | 'recurring' | 'frequency'>;
 export interface BillResult { ok: boolean; error?: string; bill?: Bill; }
 interface FinanceData { wallets: Wallet[]; categories: Category[]; transactions: FinanceTransaction[]; }
+export interface FinanceSnapshot extends FinanceData { goals: FinancialGoal[]; bills: Bill[]; }
 
 const STORAGE_KEY = 'volce-finance-data-v1';
 export const GOALS_STORAGE_KEY = 'volce-finance-goals-v1';
@@ -243,6 +244,39 @@ export class FinanceStore {
     const limit = new Date(`${reference}T00:00:00Z`);
     limit.setUTCDate(limit.getUTCDate() + days);
     return bill.dueDate <= limit.toISOString().slice(0, 10);
+  }
+  snapshot(): FinanceSnapshot {
+    return structuredClone({
+      wallets: this.wallets(),
+      categories: this.categories(),
+      transactions: this.transactions(),
+      goals: this.goals(),
+      bills: this.bills()
+    });
+  }
+  replaceSnapshot(snapshot: FinanceSnapshot): void {
+    this.state.set(structuredClone({
+      wallets: snapshot.wallets,
+      categories: snapshot.categories,
+      transactions: snapshot.transactions
+    }));
+    this.goalsState.set(structuredClone(snapshot.goals));
+    this.billsState.set(structuredClone(snapshot.bills));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state()));
+    this.persistGoals();
+    this.persistBills();
+  }
+  restoreInitialData(): void {
+    this.replaceSnapshot({ ...structuredClone(INITIAL_DATA), goals: [], bills: [] });
+  }
+  clearAllData(): void {
+    this.replaceSnapshot({
+      wallets: structuredClone(INITIAL_DATA.wallets),
+      categories: structuredClone(INITIAL_DATA.categories),
+      transactions: [],
+      goals: [],
+      bills: []
+    });
   }
   private update(change: (data: FinanceData) => FinanceData): void {
     this.state.update(change);

@@ -8,7 +8,7 @@
   </div>
   <div class="dashboard-grid">
     <article class="panel recent"><div class="panel-title"><h2>Movimentos recentes</h2><a routerLink="/transactions">Todos</a></div>
-      <div class="movement" *ngFor="let item of store.transactions().slice(0, 6)">
+      <div class="movement" *ngFor="let item of recentTransactions()">
         <div><b>{{ item.description }}</b><small>{{ store.categoryName(item.categoryId) }} · {{ item.date | date:'dd/MM/yyyy':'UTC' }}</small></div>
         <strong [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</strong>
       </div><p class="empty" *ngIf="!store.transactions().length">Nenhum movimento ainda.</p>

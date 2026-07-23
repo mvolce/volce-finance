@@ -36,4 +36,46 @@ body {
   margin: 0;
   height: 100%;
 }
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  body,
+  .layout,
+  .layout-page {
+    background: #0f172a !important;
+    color: #e2e8f0;
+  }
+
+  .card,
+  .panel,
+  .sidebar,
+  .topbar,
+  .modal,
+  .table-card,
+  .summary article {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, strong, td, .profile-info strong, .topbar-title h1 {
+    color: #f8fafc;
+  }
+
+  input, select, textarea, button {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+}
+
+html[data-show-values='false'] {
+  .positive, .negative, .income-text, .expense-text,
+  .summary article strong, .amounts, .bills-summary strong,
+  .indicators strong, .movement > strong, .goal-preview .goal-title span {
+    filter: blur(7px);
+    user-select: none;
+  }
+}
 /* You can add global styles to this file, and also import other style files */
