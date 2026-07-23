@@ -22,8 +22,11 @@
     <a
       *ngFor="let item of menuItems"
       class="menu-item"
+      [class.disabled]="item.disabled"
       [routerLink]="item.route"
       routerLinkActive="active"
+      [attr.aria-disabled]="item.disabled"
+      [attr.tabindex]="item.disabled ? -1 : 0"
     >
 
       <mat-icon>
@@ -33,6 +36,7 @@
       <span>
         {{ item.label }}
       </span>
+      <small *ngIf="item.disabled">Em breve</small>
 
     </a>
 

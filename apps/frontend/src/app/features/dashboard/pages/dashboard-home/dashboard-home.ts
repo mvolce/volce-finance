@@ -1,24 +1,21 @@
-import { Component } from '@angular/core';
-
-import { SummaryGrid } from '../../components/summary-grid/summary-grid';
-import { FinancialChart } from '../../components/financial-chart/financial-chart';
-import { ExpenseCategories } from '../../components/expense-categories/expense-categories';
-import { RecentTransactions } from '../../components/recent-transactions/recent-transactions';
-import { FinancialGoals } from '../../components/financial-goals/financial-goals';
-import { UpcomingBills } from '../../components/upcoming-bills/upcoming-bills';
+import { CommonModule } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FinanceStore } from '../../../../core/services/finance-store';
 
 @Component({
-  selector: 'app-dashboard-home',
-  standalone: true,
-  imports: [
-    SummaryGrid,
-    FinancialChart,
-    ExpenseCategories,
-    RecentTransactions,
-    FinancialGoals,
-    UpcomingBills
-  ],
-  templateUrl: './dashboard-home.html',
-  styleUrl: './dashboard-home.scss'
+  selector: 'app-dashboard-home', standalone: true, imports: [CommonModule, RouterLink],
+  templateUrl: './dashboard-home.html', styleUrl: './dashboard-home.scss'
 })
-export class DashboardHome {}
+export class DashboardHome {
+  readonly store = inject(FinanceStore);
+  readonly savingsRate = computed(() => this.store.income()
+    ? Math.max(0, (this.store.income() - this.store.expenses()) / this.store.income() * 100) : 0);
+  readonly expenseCategories = computed(() => this.store.categories()
+    .filter(category => category.type === 'expense')
+    .map(category => ({
+      name: category.name,
+      total: this.store.transactions().filter(item => item.categoryId === category.id && item.type === 'expense')
+        .reduce((sum, item) => sum + item.amount, 0)
+    })).filter(item => item.total > 0).sort((a, b) => b.total - a.total).slice(0, 5));
+}

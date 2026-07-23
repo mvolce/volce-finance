@@ -1,0 +1,4 @@
+@use '../../shared/finance-page';
+.wallet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+.wallet { padding:22px; }.wallet small { color:#64748b; }.wallet h2 { margin:5px 0 25px; }.wallet strong { font-size:1.7rem; color:#0f172a; }
+.wallet p { margin:8px 0 20px; }.wallet .actions { justify-content:flex-end; }

@@ -1,27 +1,21 @@
 <section class="dashboard">
-
-  <app-summary-grid></app-summary-grid>
-
-  <div class="dashboard-content">
-
-    <div class="dashboard-main">
-
-      <app-financial-chart></app-financial-chart>
-
-      <app-recent-transactions></app-recent-transactions>
-
-    </div>
-
-    <div class="dashboard-sidebar">
-
-      <app-expense-categories></app-expense-categories>
-
-      <app-financial-goals></app-financial-goals>
-
-      <app-upcoming-bills></app-upcoming-bills>
-
-    </div>
-
+  <header><div><span>Visão geral</span><h1>Dashboard</h1><p>Seus números são atualizados automaticamente.</p></div><a routerLink="/transactions">Ver transações</a></header>
+  <div class="summary">
+    <article><small>Saldo atual</small><strong>{{ store.balance() | currency:'BRL' }}</strong><em>Em {{ store.wallets().length }} carteira(s)</em></article>
+    <article><small>Receitas</small><strong class="positive">{{ store.income() | currency:'BRL' }}</strong><em>Total de entradas</em></article>
+    <article><small>Despesas</small><strong class="negative">{{ store.expenses() | currency:'BRL' }}</strong><em>Total de saídas</em></article>
+    <article><small>Economia</small><strong>{{ savingsRate() | number:'1.0-1' }}%</strong><em>{{ store.movements() }} movimento(s)</em></article>
   </div>
-
+  <div class="dashboard-grid">
+    <article class="panel recent"><div class="panel-title"><h2>Movimentos recentes</h2><a routerLink="/transactions">Todos</a></div>
+      <div class="movement" *ngFor="let item of store.transactions().slice(0, 6)">
+        <div><b>{{ item.description }}</b><small>{{ store.categoryName(item.categoryId) }} · {{ item.date | date:'dd/MM/yyyy':'UTC' }}</small></div>
+        <strong [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</strong>
+      </div><p class="empty" *ngIf="!store.transactions().length">Nenhum movimento ainda.</p>
+    </article>
+    <article class="panel"><h2>Despesas por categoria</h2>
+      <div class="category" *ngFor="let item of expenseCategories()"><div><span>{{ item.name }}</span><b>{{ item.total | currency:'BRL' }}</b></div><progress [value]="item.total" [max]="store.expenses()"></progress></div>
+      <p class="empty" *ngIf="!expenseCategories().length">Sem despesas para analisar.</p>
+    </article>
+  </div>
 </section>

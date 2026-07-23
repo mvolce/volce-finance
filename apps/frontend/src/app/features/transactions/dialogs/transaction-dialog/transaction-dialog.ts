@@ -7,15 +7,13 @@ import {
 } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
-import { Button } from '../../../../shared/components/button/button';
 
 @Component({
   selector: 'app-transaction-dialog',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule,
-    Button
+    ReactiveFormsModule
   ],
   templateUrl: './transaction-dialog.html',
   styleUrl: './transaction-dialog.scss'

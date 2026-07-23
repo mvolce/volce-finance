@@ -84,6 +84,16 @@
     color: #ffffff;
     font-weight: 600;
   }
+
+  &.disabled {
+    opacity: .45;
+    pointer-events: none;
+  }
+
+  small {
+    margin-left: auto;
+    font-size: .65rem;
+  }
 }
 
 .sidebar-footer {

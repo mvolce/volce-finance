@@ -4,6 +4,8 @@ import { MainLayout } from './core/layout/main-layout/main-layout';
 
 import { DashboardHome } from './features/dashboard/pages/dashboard-home/dashboard-home';
 import { TransactionsHome } from './features/transactions/pages/transactions-home/transactions-home';
+import { WalletsHome } from './features/wallets/wallets-home';
+import { CategoriesHome } from './features/categories/categories-home';
 
 export const routes: Routes = [
 
@@ -21,6 +23,8 @@ export const routes: Routes = [
         path: 'transactions',
         component: TransactionsHome
       },
+      { path: 'wallets', component: WalletsHome },
+      { path: 'categories', component: CategoriesHome },
 
       {
         path: '',

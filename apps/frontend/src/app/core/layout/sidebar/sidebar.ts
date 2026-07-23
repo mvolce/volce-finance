@@ -6,7 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 interface MenuItem {
   label: string;
   icon: string;
-  route: string;
+  route?: string;
+  disabled?: boolean;
 }
 
 @Component({
@@ -47,22 +48,22 @@ export class Sidebar {
     {
       label: 'Metas',
       icon: 'flag',
-      route: '/goals'
+      disabled: true
     },
     {
       label: 'Contas',
       icon: 'payments',
-      route: '/bills'
+      disabled: true
     },
     {
       label: 'Relatórios',
       icon: 'bar_chart',
-      route: '/reports'
+      disabled: true
     },
     {
       label: 'Configurações',
       icon: 'settings',
-      route: '/settings'
+      disabled: true
     }
   ];
 
