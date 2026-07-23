@@ -8,5 +8,15 @@ a { color:#2563eb; text-decoration:none; font-weight:600; }.summary { display:gr
 .movement { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid #eef2f7; }
 .movement div { display:flex; flex-direction:column; gap:4px; }.movement small { color:#64748b; }.category { margin:18px 0; }.category div { display:flex; justify-content:space-between; margin-bottom:7px; }
 progress { width:100%; height:8px; accent-color:#2563eb; }.empty { text-align:center; padding:25px; }
+.goals-panel { margin-top:20px; }.goals-panel .panel-title { align-items:flex-start; margin-bottom:20px; }.goals-panel .panel-title h2 { margin-bottom:5px; }
+.goals-summary { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding:14px; margin-bottom:18px; border-radius:12px; background:#f8fafc; }
+.goals-summary div { padding:5px 10px; border-right:1px solid #e2e8f0; }.goals-summary div:last-child { border:0; }
+.goals-summary small,.goals-summary strong { display:block; }.goals-summary small { color:#64748b; margin-bottom:6px; }.goals-summary strong { font-size:1.05rem; }
+.goals-list { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }.goal-preview { border:1px solid #e2e8f0; border-radius:12px; padding:16px; }
+.goal-title { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }.goal-title h3 { margin:0 0 5px; font-size:1rem; }.goal-title div span,.deadline { color:#64748b; font-size:.8rem; }
+.goal-status { white-space:nowrap; border-radius:99px; padding:5px 8px; background:#dbeafe; color:#1d4ed8; font-size:.7rem; font-weight:700; }
+.progress-label { display:flex; justify-content:space-between; margin:18px 0 5px; font-size:.8rem; color:#64748b; }.deadline { display:block; margin-top:10px; }
+.goals-empty { padding:30px; text-align:center; border:1px dashed #cbd5e1; border-radius:12px; }.goals-empty a { display:inline-block; margin-top:10px; }
 @media(max-width:900px) { .summary { grid-template-columns:1fr 1fr; }.dashboard-grid { grid-template-columns:1fr; } }
-@media(max-width:520px) { .summary { grid-template-columns:1fr; } header { align-items:flex-start; flex-direction:column; gap:12px; } }
+@media(max-width:900px) { .goals-summary { grid-template-columns:repeat(2,1fr); }.goals-summary div { border:0; }.goals-list { grid-template-columns:1fr; } }
+@media(max-width:520px) { .summary,.goals-summary { grid-template-columns:1fr; } header,.goals-panel .panel-title { align-items:flex-start; flex-direction:column; gap:12px; } }

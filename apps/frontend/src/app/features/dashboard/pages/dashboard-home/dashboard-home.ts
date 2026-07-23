@@ -18,4 +18,22 @@ export class DashboardHome {
       total: this.store.transactions().filter(item => item.categoryId === category.id && item.type === 'expense')
         .reduce((sum, item) => sum + item.amount, 0)
     })).filter(item => item.total > 0).sort((a, b) => b.total - a.total).slice(0, 5));
+  readonly goalsTotal = computed(() => this.store.goals().length);
+  readonly completedGoals = computed(() =>
+    this.store.goals().filter(goal => this.store.goalStatus(goal) === 'Concluída').length
+  );
+  readonly goalsTargetAmount = computed(() =>
+    this.store.goals().reduce((sum, goal) => sum + goal.targetAmount, 0)
+  );
+  readonly goalsCurrentAmount = computed(() =>
+    this.store.goals().reduce((sum, goal) => sum + goal.currentAmount, 0)
+  );
+  readonly overallGoalsProgress = computed(() => this.goalsTargetAmount()
+    ? Math.min(100, this.goalsCurrentAmount() / this.goalsTargetAmount() * 100)
+    : 0
+  );
+  readonly ongoingGoals = computed(() => this.store.goals()
+    .filter(goal => this.store.goalStatus(goal) === 'Em andamento')
+    .slice(0, 3)
+  );
 }

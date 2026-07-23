@@ -18,4 +18,34 @@
       <p class="empty" *ngIf="!expenseCategories().length">Sem despesas para analisar.</p>
     </article>
   </div>
+  <section class="goals-panel panel">
+    <div class="panel-title">
+      <div><h2>Metas financeiras</h2><p>Acompanhe seus principais objetivos.</p></div>
+      <a routerLink="/goals" data-testid="all-goals-link">Ver todas as metas</a>
+    </div>
+    <div class="goals-summary" *ngIf="goalsTotal()">
+      <div><small>Total</small><strong>{{ goalsTotal() }}</strong></div>
+      <div><small>Concluídas</small><strong>{{ completedGoals() }}</strong></div>
+      <div><small>Valor dos objetivos</small><strong>{{ goalsTargetAmount() | currency:'BRL' }}</strong></div>
+      <div><small>Valor acumulado</small><strong>{{ goalsCurrentAmount() | currency:'BRL' }}</strong></div>
+      <div><small>Progresso geral</small><strong>{{ overallGoalsProgress() | number:'1.0-1' }}%</strong></div>
+    </div>
+    <div class="goals-list" *ngIf="ongoingGoals().length; else goalsEmpty">
+      <article class="goal-preview" *ngFor="let goal of ongoingGoals()" data-testid="dashboard-goal">
+        <div class="goal-title">
+          <div><h3>{{ goal.name }}</h3><span>{{ goal.currentAmount | currency:'BRL' }} de {{ goal.targetAmount | currency:'BRL' }}</span></div>
+          <span class="goal-status">{{ store.goalStatus(goal) }}</span>
+        </div>
+        <div class="progress-label"><span>Progresso</span><b>{{ store.goalProgress(goal) | number:'1.0-1' }}%</b></div>
+        <progress [value]="store.goalProgress(goal)" max="100"></progress>
+        <small class="deadline">Prazo: {{ goal.deadline | date:'dd/MM/yyyy':'UTC' }}</small>
+      </article>
+    </div>
+    <ng-template #goalsEmpty>
+      <div class="goals-empty">
+        <p>{{ goalsTotal() ? 'Nenhuma meta em andamento.' : 'Nenhuma meta cadastrada.' }}</p>
+        <a routerLink="/goals">{{ goalsTotal() ? 'Consultar metas' : 'Criar primeira meta' }}</a>
+      </div>
+    </ng-template>
+  </section>
 </section>
