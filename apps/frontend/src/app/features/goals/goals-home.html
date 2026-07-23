@@ -17,7 +17,7 @@
         <span>Faltam <b>{{ store.goalRemaining(goal) | currency:'BRL' }}</b></span>
         <span>Prazo <b>{{ goal.deadline | date:'dd/MM/yyyy':'UTC' }}</b></span>
       </div>
-      <div class="actions"><button (click)="open(goal)">Editar</button><button (click)="remove(goal)">Excluir</button></div>
+      <div class="actions"><button class="action-edit" (click)="open(goal)">Editar</button><button class="action-danger" (click)="remove(goal)">Excluir</button></div>
     </article>
   </div>
   <ng-template #emptyState>

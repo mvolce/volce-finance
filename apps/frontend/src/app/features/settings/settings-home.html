@@ -18,8 +18,8 @@
   </form>
 
   <section class="card settings-section"><div><h2>Backup e restauração</h2><p>Exporte ou importe uma cópia completa dos dados.</p></div>
-    <div class="button-row"><button (click)="settings.downloadBackup()">Exportar backup</button><label class="file-button">Importar backup<input type="file" accept="application/json,.json" (change)="importFile($event)"></label><button (click)="restoreInitial()">Restaurar dados iniciais</button></div>
+    <div class="button-row"><button class="action-edit" (click)="settings.downloadBackup()">Exportar backup</button><label class="file-button">Importar backup<input type="file" accept="application/json,.json" (change)="importFile($event)"></label><button class="action-warning" (click)="restoreInitial()">Restaurar dados iniciais</button></div>
   </section>
-  <section class="card settings-section danger"><div><h2>Zona de perigo</h2><p>A exclusão não poderá ser desfeita sem um backup.</p></div><button (click)="clearAll()">Apagar todos os dados</button></section>
+  <section class="card settings-section danger"><div><h2>Zona de perigo</h2><p>A exclusão não poderá ser desfeita sem um backup.</p></div><button class="action-danger" (click)="clearAll()">Apagar todos os dados</button></section>
   <section class="card settings-section about"><div><h2>Sobre o Volce Finance</h2><p>Aplicação local para organização, planejamento e análise da sua vida financeira.</p></div><strong>Volce Finance · Dados armazenados no seu navegador</strong></section>
 </section>

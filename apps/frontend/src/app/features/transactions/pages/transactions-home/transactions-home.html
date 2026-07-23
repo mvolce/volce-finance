@@ -14,7 +14,7 @@
           <td>{{ item.date | date:'dd/MM/yyyy':'UTC' }}</td>
           <td><span class="badge" [class.income]="item.type === 'income'">{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</span></td>
           <td [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</td>
-          <td class="actions"><button (click)="open(item)">Editar</button><button (click)="remove(item.id)">Excluir</button></td>
+          <td class="actions"><button class="action-edit" (click)="open(item)">Editar</button><button class="action-danger" (click)="remove(item.id)">Excluir</button></td>
         </tr>
         <tr *ngIf="!filtered().length"><td colspan="7" class="empty">Nenhuma transação encontrada.</td></tr>
       </tbody>

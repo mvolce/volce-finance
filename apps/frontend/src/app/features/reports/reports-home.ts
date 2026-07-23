@@ -11,8 +11,7 @@ interface BalancePoint { date: string; value: number; }
   selector: 'app-reports-home',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './reports-home.html',
-  styleUrl: './reports-home.scss'
+  templateUrl: './reports-home.html'
 })
 export class ReportsHome {
   readonly store = inject(FinanceStore);

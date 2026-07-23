@@ -29,10 +29,10 @@
           <td>{{ store.categoryName(bill.categoryId) }}</td><td>{{ store.walletName(bill.walletId) }}</td>
           <td><span class="badge" [class.income]="bill.status === 'paid'">{{ bill.status === 'paid' ? 'Paga' : 'Pendente' }}</span></td>
           <td class="actions">
-            <button (click)="open(bill)">Editar</button>
-            <button *ngIf="bill.status === 'pending'" (click)="pay(bill)">Pagar</button>
-            <button *ngIf="bill.status === 'paid'" (click)="reopen(bill)">Reabrir</button>
-            <button (click)="remove(bill)">Excluir</button>
+            <button class="action-edit" (click)="open(bill)">Editar</button>
+            <button class="action-success" *ngIf="bill.status === 'pending'" (click)="pay(bill)">Pagar</button>
+            <button class="action-warning" *ngIf="bill.status === 'paid'" (click)="reopen(bill)">Reabrir</button>
+            <button class="action-danger" (click)="remove(bill)">Excluir</button>
           </td>
         </tr>
         <tr *ngIf="!filteredBills().length"><td colspan="8" class="empty">Nenhuma conta encontrada.</td></tr>

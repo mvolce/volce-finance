@@ -3,10 +3,11 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FinanceStore } from '../../../../core/services/finance-store';
 import { SettingsStore } from '../../../../core/services/settings-store';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-dashboard-home', standalone: true, imports: [CommonModule, RouterLink],
-  templateUrl: './dashboard-home.html', styleUrl: './dashboard-home.scss'
+  selector: 'app-dashboard-home', standalone: true, imports: [CommonModule, RouterLink, MatIconModule],
+  templateUrl: './dashboard-home.html'
 })
 export class DashboardHome {
   readonly store = inject(FinanceStore);

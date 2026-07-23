@@ -3,7 +3,7 @@
   <div class="notice" role="status" *ngIf="message()">{{ message() }}</div>
   <div class="card table-wrap"><table>
     <thead><tr><th>Nome</th><th>Tipo</th><th>Ações</th></tr></thead>
-    <tbody><tr *ngFor="let item of store.categories()"><td>{{ item.name }}</td><td><span class="badge" [class.income]="item.type === 'income'">{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</span></td><td class="actions"><button (click)="open(item)">Editar</button><button (click)="remove(item.id)">Excluir</button></td></tr>
+    <tbody><tr *ngFor="let item of store.categories()"><td>{{ item.name }}</td><td><span class="badge" [class.income]="item.type === 'income'">{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</span></td><td class="actions"><button class="action-edit" (click)="open(item)">Editar</button><button class="action-danger" (click)="remove(item.id)">Excluir</button></td></tr>
     <tr *ngIf="!store.categories().length"><td colspan="3" class="empty">Nenhuma categoria cadastrada.</td></tr></tbody>
   </table></div>
 </section>

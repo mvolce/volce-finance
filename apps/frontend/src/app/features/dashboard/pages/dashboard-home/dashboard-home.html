@@ -1,11 +1,21 @@
 <section class="dashboard">
   <header><div><span>Visão geral</span><h1>Dashboard</h1><p>Seus números são atualizados automaticamente.</p></div><a routerLink="/transactions">Ver transações</a></header>
   <div class="summary">
-    <article><small>Saldo atual</small><strong>{{ store.balance() | currency:'BRL' }}</strong><em>Em {{ store.wallets().length }} carteira(s)</em></article>
-    <article><small>Receitas</small><strong class="positive">{{ store.income() | currency:'BRL' }}</strong><em>Total de entradas</em></article>
-    <article><small>Despesas</small><strong class="negative">{{ store.expenses() | currency:'BRL' }}</strong><em>Total de saídas</em></article>
-    <article><small>Economia</small><strong>{{ savingsRate() | number:'1.0-1' }}%</strong><em>{{ store.movements() }} movimento(s)</em></article>
+    <article class="summary-balance"><div class="summary-icon"><mat-icon>account_balance_wallet</mat-icon></div><small>Saldo atual</small><strong>{{ store.balance() | currency:'BRL' }}</strong><em>Em {{ store.wallets().length }} carteira(s)</em></article>
+    <article class="summary-income"><div class="summary-icon"><mat-icon>trending_up</mat-icon></div><small>Receitas</small><strong class="positive">{{ store.income() | currency:'BRL' }}</strong><em>Total de entradas</em></article>
+    <article class="summary-expense"><div class="summary-icon"><mat-icon>trending_down</mat-icon></div><small>Despesas</small><strong class="negative">{{ store.expenses() | currency:'BRL' }}</strong><em>Total de saídas</em></article>
+    <article class="summary-savings"><div class="summary-icon"><mat-icon>savings</mat-icon></div><small>Economia</small><strong>{{ savingsRate() | number:'1.0-1' }}%</strong><em>{{ store.movements() }} movimento(s)</em></article>
   </div>
+  <section class="wallet-overview panel">
+    <div class="panel-title"><div><h2>Saldo por carteira</h2><p>Disponibilidade atual em cada carteira.</p></div><a routerLink="/wallets">Gerenciar</a></div>
+    <div class="wallet-overview-grid">
+      <article *ngFor="let wallet of store.wallets()">
+        <div class="wallet-mini-icon"><mat-icon>account_balance</mat-icon></div>
+        <div><small>{{ wallet.name }}</small><strong>{{ store.walletBalance(wallet.id) | currency:'BRL' }}</strong></div>
+      </article>
+      <p class="empty" *ngIf="!store.wallets().length">Nenhuma carteira cadastrada.</p>
+    </div>
+  </section>
   <div class="dashboard-grid">
     <article class="panel recent"><div class="panel-title"><h2>Movimentos recentes</h2><a routerLink="/transactions">Todos</a></div>
       <div class="movement" *ngFor="let item of recentTransactions()">

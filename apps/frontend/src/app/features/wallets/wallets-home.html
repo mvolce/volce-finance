@@ -6,7 +6,7 @@
       <div><small>Carteira</small><h2>{{ item.name }}</h2></div>
       <strong>{{ store.walletBalance(item.id) | currency:'BRL' }}</strong>
       <p>Saldo inicial: {{ item.initialBalance | currency:'BRL' }}</p>
-      <div class="actions"><button (click)="open(item)">Editar</button><button (click)="remove(item.id)">Excluir</button></div>
+      <div class="actions"><button class="action-edit" (click)="open(item)">Editar</button><button class="action-danger" (click)="remove(item.id)">Excluir</button></div>
     </article>
     <p class="empty" *ngIf="!store.wallets().length">Nenhuma carteira cadastrada.</p>
   </div>
