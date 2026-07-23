@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-transaction-dialog',
+  standalone: true,
+  template: `
+    <h1>TESTE MODAL</h1>
+
+    <button
+      type="button"
+      (click)="teste()"
+    >
+      TESTAR BOTÃO
+    </button>
+  `
+})
+export class TransactionDialog {
+
+  teste(): void {
+    alert('O COMPONENTE CERTO ESTÁ ABERTO');
+  }
+
+}

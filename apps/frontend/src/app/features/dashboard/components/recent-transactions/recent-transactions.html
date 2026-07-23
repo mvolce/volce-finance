@@ -1,0 +1,57 @@
+<section class="panel">
+
+  <div class="panel-header">
+
+    <div>
+      <span class="panel-label">Movimentações</span>
+      <h2>Últimas transações</h2>
+    </div>
+
+  </div>
+
+  <div class="transaction-list">
+
+    @for (transaction of transactions; track transaction.description) {
+
+      <div class="transaction-item">
+
+        <div class="transaction-info">
+
+          <div
+            class="transaction-icon"
+            [class.income]="transaction.type === 'income'"
+            [class.expense]="transaction.type === 'expense'">
+
+            <mat-icon>{{ transaction.icon }}</mat-icon>
+
+          </div>
+
+          <div>
+
+            <strong>{{ transaction.description }}</strong>
+
+            <p>
+              {{ transaction.category }} • {{ transaction.date }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <strong
+          class="transaction-value"
+          [class.income]="transaction.type === 'income'"
+          [class.expense]="transaction.type === 'expense'">
+
+          {{ transaction.type === 'income' ? '+' : '-' }}
+          {{ formatCurrency(transaction.value) }}
+
+        </strong>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

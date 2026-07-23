@@ -1,0 +1,32 @@
+<section class="transactions-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <span class="page-label">
+        Financeiro
+      </span>
+
+      <h1>
+        Transações
+      </h1>
+
+      <p>
+        Gerencie todas as receitas e despesas.
+      </p>
+
+    </div>
+
+    <app-button
+      label="Nova Transação"
+      (clicked)="openDialog()">
+    </app-button>
+
+  </div>
+
+  <app-transaction-filters></app-transaction-filters>
+
+  <app-transaction-table></app-transaction-table>
+
+</section>

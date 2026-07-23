@@ -1,0 +1,80 @@
+.summary-card {
+  min-height: 150px;
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.09);
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon-container {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.variation {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.card-title {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.card-value {
+  color: #0f172a;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.income {
+  .icon-container {
+    background: #ecfdf5;
+    color: #059669;
+  }
+}
+
+.expense {
+  .icon-container {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+}
+
+.savings {
+  .icon-container {
+    background: #fff7ed;
+    color: #ea580c;
+  }
+}

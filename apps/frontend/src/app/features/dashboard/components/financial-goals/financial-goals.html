@@ -1,0 +1,55 @@
+<section class="panel">
+
+  <div class="panel-header">
+
+    <div>
+      <span class="panel-label">Metas</span>
+      <h2>Objetivos financeiros</h2>
+    </div>
+
+  </div>
+
+  <div class="goals-list">
+
+    @for (goal of goals; track goal.title) {
+
+      <div class="goal-item">
+
+        <div class="goal-info">
+
+          <div class="goal-icon">
+            <mat-icon>{{ goal.icon }}</mat-icon>
+          </div>
+
+          <div>
+
+            <strong>{{ goal.title }}</strong>
+
+            <p>
+              {{ formatCurrency(goal.currentValue) }}
+              de
+              {{ formatCurrency(goal.targetValue) }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <strong>{{ goal.percentage }}%</strong>
+
+      </div>
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          [style.width.%]="goal.percentage">
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

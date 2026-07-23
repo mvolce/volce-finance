@@ -1,0 +1,70 @@
+.panel {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+}
+
+.panel-header {
+  margin-bottom: 24px;
+}
+
+.panel-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.panel-header h2 {
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bill-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bill-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bill-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bill-info p {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.bill-value {
+  font-weight: 700;
+  color: #0f172a;
+}

@@ -1,0 +1,58 @@
+<nav class="sidebar">
+
+  <div class="sidebar-logo">
+
+    <div class="logo-icon">
+      <mat-icon>account_balance_wallet</mat-icon>
+    </div>
+
+    <div class="logo-text">
+      <strong>Volce</strong>
+      <span>Finance</span>
+    </div>
+
+  </div>
+
+  <div class="sidebar-menu">
+
+    <span class="menu-label">
+      Menu principal
+    </span>
+
+    <a
+      *ngFor="let item of menuItems"
+      class="menu-item"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+    >
+
+      <mat-icon>
+        {{ item.icon }}
+      </mat-icon>
+
+      <span>
+        {{ item.label }}
+      </span>
+
+    </a>
+
+  </div>
+
+  <div class="sidebar-footer">
+
+    <div class="user-avatar">
+      MV
+    </div>
+
+    <div class="user-info">
+      <strong>Matheus Volce</strong>
+      <span>Administrador</span>
+    </div>
+
+    <mat-icon class="more-icon">
+      more_vert
+    </mat-icon>
+
+  </div>
+
+</nav>

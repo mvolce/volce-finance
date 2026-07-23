@@ -1,0 +1,79 @@
+<section class="table-card">
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Descrição</th>
+        <th>Categoria</th>
+        <th>Data</th>
+        <th>Tipo</th>
+        <th>Valor</th>
+        <th>Ações</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let transaction of transactions()">
+
+        <td>
+          {{ transaction.description }}
+        </td>
+
+        <td>
+          {{ transaction.category }}
+        </td>
+
+        <td>
+          {{ transaction.date | date: 'dd/MM/yyyy' }}
+        </td>
+
+        <td>
+
+          <span
+            class="badge"
+            [class.income]="transaction.type === 'income'"
+            [class.expense]="transaction.type === 'expense'"
+          >
+            {{ transaction.type === 'income' ? 'Receita' : 'Despesa' }}
+          </span>
+
+        </td>
+
+        <td
+          [class.income-text]="transaction.type === 'income'"
+          [class.expense-text]="transaction.type === 'expense'"
+        >
+          {{ transaction.type === 'income' ? '+' : '-' }}
+          {{ formatCurrency(transaction.value) }}
+        </td>
+
+        <td class="actions">
+
+          <button
+            type="button"
+            aria-label="Editar transação"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Excluir transação"
+            (click)="remove(transaction.id)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</section>

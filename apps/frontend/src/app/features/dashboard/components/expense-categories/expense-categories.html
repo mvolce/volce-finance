@@ -1,0 +1,48 @@
+<section class="panel">
+
+  <div class="panel-header">
+
+    <div>
+      <span class="panel-label">Distribuição</span>
+      <h2>Gastos por categoria</h2>
+    </div>
+
+  </div>
+
+  <div class="category-list">
+
+    @for(category of categories; track category.name){
+
+      <div class="category-item">
+
+        <div class="category-info">
+
+          <div class="category-icon">
+            <mat-icon>{{ category.icon }}</mat-icon>
+          </div>
+
+          <div>
+            <strong>{{ category.name }}</strong>
+            <p>{{ formatCurrency(category.value) }}</p>
+          </div>
+
+        </div>
+
+        <strong>{{ category.percentage }}%</strong>
+
+      </div>
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          [style.width.%]="category.percentage">
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

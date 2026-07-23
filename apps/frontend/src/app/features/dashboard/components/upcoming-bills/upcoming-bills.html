@@ -1,0 +1,46 @@
+<section class="panel">
+
+  <div class="panel-header">
+
+    <div>
+      <span class="panel-label">Próximos vencimentos</span>
+      <h2>Contas a vencer</h2>
+    </div>
+
+  </div>
+
+  <div class="bills-list">
+
+    @for (bill of bills; track bill.title) {
+
+      <div class="bill-item">
+
+        <div class="bill-info">
+
+          <div class="bill-icon">
+            <mat-icon>{{ bill.icon }}</mat-icon>
+          </div>
+
+          <div>
+
+            <strong>{{ bill.title }}</strong>
+
+            <p>
+              Vencimento: {{ bill.dueDate }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <strong class="bill-value">
+          {{ formatCurrency(bill.value) }}
+        </strong>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

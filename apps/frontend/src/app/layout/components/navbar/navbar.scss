@@ -1,0 +1,72 @@
+.navbar {
+
+  height: 70px;
+
+  background: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+
+  padding: 0 30px;
+
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+
+}
+
+
+
+.title {
+
+
+  h2 {
+
+    margin: 0;
+
+    font-size: 22px;
+
+  }
+
+
+}
+
+
+
+.actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+
+}
+
+
+
+button {
+
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+}
+
+
+
+.user {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+}
