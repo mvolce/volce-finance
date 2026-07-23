@@ -38,6 +38,28 @@ Signals e valores computados mantêm Dashboard, relatórios, saldos e demais ind
 
 Mais detalhes estão disponíveis em [docs/PROJECT.md](docs/PROJECT.md).
 
+## Estrutura do projeto
+
+```text
+Volce Finance/
+├── apps/
+│   └── frontend/
+│       ├── public/
+│       └── src/
+│           └── app/
+│               ├── core/       # layout, serviços e estado global
+│               ├── features/   # domínios funcionais da aplicação
+│               └── shared/     # estilos e recursos compartilhados
+├── docs/
+│   ├── screenshots/
+│   └── PROJECT.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+O projeto Angular e seus comandos ficam em `apps/frontend`. A raiz concentra a documentação e os arquivos de colaboração do repositório.
+
 ## Como executar
 
 ### Pré-requisitos

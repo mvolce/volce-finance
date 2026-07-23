@@ -41,14 +41,17 @@ Antes de enviar a contribuição, execute dentro de `apps/frontend`:
 
 ```bash
 npm run build
-npm run test:run
+npm test -- --watch=false
 npm run typecheck
 ```
+
+`npm run test:run` é um atalho equivalente para executar a suíte uma única vez.
 
 ## Pull requests
 
 Ao abrir um pull request:
 
+- envie sua branch para o repositório remoto e abra o PR contra a branch base adequada;
 - descreva o problema e a solução;
 - informe o impacto para o usuário;
 - liste os testes executados;

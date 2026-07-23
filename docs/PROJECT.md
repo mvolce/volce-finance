@@ -13,6 +13,18 @@ Os serviços centrais ficam em `src/app/core/services`:
 - `FinanceStore`: estado e operações financeiras;
 - `SettingsStore`: preferências, aparência, backup, importação e restauração.
 
+## FinanceStore
+
+O `FinanceStore` é a fonte central do estado financeiro. Ele concentra as coleções persistidas e as operações de criação, edição, exclusão e integração entre transações, carteiras, categorias, metas e contas.
+
+As regras que atravessam mais de um domínio permanecem no store. Assim, o pagamento de uma conta, por exemplo, cria sua transação vinculada e mantém os consumidores sincronizados sem duplicar essa regra nos componentes.
+
+## Signals
+
+O estado utiliza Angular Signals. As coleções mutáveis são mantidas internamente e expostas para leitura, enquanto `computed` deriva saldos, totais, percentuais, status, rankings e séries usadas pelas páginas.
+
+Essa abordagem evita persistir informações calculadas e permite que Dashboard, relatórios e demais componentes reajam imediatamente às alterações realizadas pelo usuário.
+
 ## Domínios
 
 - **Dashboard:** visão consolidada e reativa;
