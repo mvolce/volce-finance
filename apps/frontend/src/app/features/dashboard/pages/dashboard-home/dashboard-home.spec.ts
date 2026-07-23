@@ -85,4 +85,34 @@ describe('DashboardHome goals integration', () => {
     const link = fixture.nativeElement.querySelector('[data-testid="all-goals-link"]') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe('/goals');
   });
+
+  it('updates bills reactively after create, pay, reopen, edit and delete', () => {
+    const walletId = component.store.wallets()[0].id;
+    const categoryId = component.store.categories().find(item => item.type === 'expense')!.id;
+    const input = { description: 'Energia', type: 'expense' as const, amount: 100, dueDate: '2099-01-10', categoryId, walletId, recurring: false };
+    const created = component.store.saveBill(input).bill!;
+    expect(component.upcomingBills()).toHaveLength(1);
+    component.store.saveBill({ ...input, description: 'Energia elétrica' }, created.id);
+    expect(component.upcomingBills()[0].description).toBe('Energia elétrica');
+    component.store.payBill(created.id);
+    expect(component.upcomingBills()).toHaveLength(0);
+    component.store.reopenBill(created.id);
+    expect(component.upcomingBills()).toHaveLength(1);
+    component.store.deleteBill(created.id);
+    expect(component.upcomingBills()).toHaveLength(0);
+  });
+
+  it('limits upcoming bills to five and orders by nearest due date', () => {
+    const walletId = component.store.wallets()[0].id;
+    const categoryId = component.store.categories().find(item => item.type === 'expense')!.id;
+    [6, 2, 5, 1, 4, 3].forEach(day => component.store.saveBill({
+      description: `Conta ${day}`, type: 'expense', amount: day, dueDate: `2099-01-0${day}`,
+      categoryId, walletId, recurring: false
+    }));
+    fixture.detectChanges();
+    expect(component.upcomingBills()).toHaveLength(5);
+    expect(component.upcomingBills().map(item => item.description)).toEqual(['Conta 1', 'Conta 2', 'Conta 3', 'Conta 4', 'Conta 5']);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="dashboard-bill"]')).toHaveLength(5);
+    expect((fixture.nativeElement.querySelector('[data-testid="all-bills-link"]') as HTMLAnchorElement).getAttribute('href')).toBe('/bills');
+  });
 });

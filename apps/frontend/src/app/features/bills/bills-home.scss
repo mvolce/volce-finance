@@ -1,0 +1,10 @@
+@use '../../shared/finance-page';
+.bills-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-bottom:18px; }.bills-summary article { padding:18px; }
+.bills-summary small,.bills-summary strong { display:block; }.bills-summary small { color:#64748b; margin-bottom:9px; }.bills-summary strong { font-size:1.35rem; }
+.filters { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:10px; padding:14px; margin-bottom:18px; }
+.filters input,.filters select { min-width:0; padding:9px; border:1px solid #cbd5e1; border-radius:8px; }.filters label { color:#64748b; font-size:.75rem; }
+.filters label input { display:block; width:100%; box-sizing:border-box; margin-top:3px; }.recurring,.overdue-label,.soon-label { display:block; margin-top:4px; color:#64748b; }
+.overdue-row { background:#fff7f7; }.overdue-label { color:#b91c1c; font-weight:700; }.soon-label { color:#1d4ed8; font-weight:700; }
+.check { flex-direction:row !important; align-items:center; }.check input { width:auto; }
+@media(max-width:900px) { .bills-summary { grid-template-columns:1fr 1fr; }.filters { grid-template-columns:1fr 1fr; } }
+@media(max-width:520px) { .bills-summary,.filters { grid-template-columns:1fr; } }

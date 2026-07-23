@@ -1,0 +1,60 @@
+<section class="finance-page">
+  <header class="page-header">
+    <div><span>Financeiro</span><h1>Contas</h1><p>Organize compromissos a pagar e receber.</p></div>
+    <button class="primary" (click)="open()" [disabled]="!store.wallets().length || !store.categories().length">Nova conta</button>
+  </header>
+  <div class="bills-summary">
+    <article class="card"><small>Pendente a pagar</small><strong class="negative">{{ pendingExpense() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Pendente a receber</small><strong class="positive">{{ pendingIncome() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Contas vencidas</small><strong>{{ overdueCount() }}</strong></article>
+    <article class="card"><small>Contas pagas</small><strong>{{ paidCount() }}</strong></article>
+  </div>
+  <div class="notice" *ngIf="message()">{{ message() }}</div>
+  <div class="filters card">
+    <input type="search" placeholder="Buscar descrição" (input)="setText($event)">
+    <select (change)="setType($event)"><option value="">Todos os tipos</option><option value="income">A receber</option><option value="expense">A pagar</option></select>
+    <select (change)="setStatus($event)"><option value="">Todos os status</option><option value="pending">Pendente</option><option value="paid">Paga</option></select>
+    <label>De <input type="date" (change)="setStart($event)"></label>
+    <label>Até <input type="date" (change)="setEnd($event)"></label>
+  </div>
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Descrição</th><th>Tipo</th><th>Valor</th><th>Vencimento</th><th>Categoria</th><th>Carteira</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let bill of filteredBills()" [class.overdue-row]="store.isBillOverdue(bill)">
+          <td><b>{{ bill.description }}</b><small class="recurring" *ngIf="bill.recurring">Recorrente · {{ bill.frequency }}</small></td>
+          <td>{{ bill.type === 'income' ? 'A receber' : 'A pagar' }}</td>
+          <td [class.positive]="bill.type === 'income'" [class.negative]="bill.type === 'expense'">{{ bill.amount | currency:'BRL' }}</td>
+          <td>{{ bill.dueDate | date:'dd/MM/yyyy':'UTC' }}<small class="overdue-label" *ngIf="store.isBillOverdue(bill)">Vencida</small><small class="soon-label" *ngIf="store.isBillDueSoon(bill)">Próxima</small></td>
+          <td>{{ store.categoryName(bill.categoryId) }}</td><td>{{ store.walletName(bill.walletId) }}</td>
+          <td><span class="badge" [class.income]="bill.status === 'paid'">{{ bill.status === 'paid' ? 'Paga' : 'Pendente' }}</span></td>
+          <td class="actions">
+            <button (click)="open(bill)">Editar</button>
+            <button *ngIf="bill.status === 'pending'" (click)="pay(bill)">Pagar</button>
+            <button *ngIf="bill.status === 'paid'" (click)="reopen(bill)">Reabrir</button>
+            <button (click)="remove(bill)">Excluir</button>
+          </td>
+        </tr>
+        <tr *ngIf="!filteredBills().length"><td colspan="8" class="empty">Nenhuma conta encontrada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
+  <form class="modal" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2>{{ editingId() ? 'Editar' : 'Nova' }} conta</h2>
+    <label>Descrição<input formControlName="description"><small *ngIf="form.controls.description.touched && !form.controls.description.value.trim()">Informe uma descrição válida.</small></label>
+    <div class="form-row">
+      <label>Tipo<select formControlName="type"><option value="expense">A pagar</option><option value="income">A receber</option></select></label>
+      <label>Valor<input type="number" min="0.01" step="0.01" formControlName="amount"><small *ngIf="form.controls.amount.touched && form.controls.amount.invalid">Informe um valor maior que zero.</small></label>
+    </div>
+    <label>Vencimento<input type="date" formControlName="dueDate"></label>
+    <label>Categoria<select formControlName="categoryId"><option value="">Selecione</option><option *ngFor="let category of store.categories()" [value]="category.id" [disabled]="category.type !== form.controls.type.value">{{ category.name }}</option></select></label>
+    <label>Carteira<select formControlName="walletId"><option value="">Selecione</option><option *ngFor="let wallet of store.wallets()" [value]="wallet.id">{{ wallet.name }}</option></select></label>
+    <label class="check"><input type="checkbox" formControlName="recurring"> Conta recorrente</label>
+    <label *ngIf="form.controls.recurring.value">Frequência<select formControlName="frequency"><option [ngValue]="undefined">Selecione</option><option value="weekly">Semanal</option><option value="monthly">Mensal</option><option value="yearly">Anual</option></select></label>
+    <div class="notice" *ngIf="message()">{{ message() }}</div>
+    <div class="modal-actions"><button type="button" (click)="showForm.set(false)">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
+  </form>
+</div>

@@ -53,7 +53,7 @@ export class Sidebar {
     {
       label: 'Contas',
       icon: 'payments',
-      disabled: true
+      route: '/bills'
     },
     {
       label: 'Relatórios',

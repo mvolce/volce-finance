@@ -48,4 +48,13 @@
       </div>
     </ng-template>
   </section>
+  <section class="bills-panel panel">
+    <div class="panel-title"><div><h2>Próximas contas</h2><p>Compromissos pendentes por vencimento.</p></div><a routerLink="/bills" data-testid="all-bills-link">Ver todas</a></div>
+    <div class="bill-preview" *ngFor="let bill of upcomingBills()" data-testid="dashboard-bill" [class.overdue]="store.isBillOverdue(bill)">
+      <div><b>{{ bill.description }}</b><small>{{ bill.type === 'income' ? 'A receber' : 'A pagar' }} · {{ bill.dueDate | date:'dd/MM/yyyy':'UTC' }}</small></div>
+      <span class="overdue-tag" *ngIf="store.isBillOverdue(bill)">Vencida</span>
+      <strong [class.positive]="bill.type === 'income'" [class.negative]="bill.type === 'expense'">{{ bill.amount | currency:'BRL' }}</strong>
+    </div>
+    <div class="goals-empty" *ngIf="!upcomingBills().length"><p>Nenhuma conta pendente.</p><a routerLink="/bills">Cadastrar conta</a></div>
+  </section>
 </section>

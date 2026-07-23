@@ -36,4 +36,9 @@ export class DashboardHome {
     .filter(goal => this.store.goalStatus(goal) === 'Em andamento')
     .slice(0, 3)
   );
+  readonly upcomingBills = computed(() => this.store.bills()
+    .filter(bill => bill.status === 'pending')
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 5)
+  );
 }

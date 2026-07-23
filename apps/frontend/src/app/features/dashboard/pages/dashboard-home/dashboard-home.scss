@@ -17,6 +17,11 @@ progress { width:100%; height:8px; accent-color:#2563eb; }.empty { text-align:ce
 .goal-status { white-space:nowrap; border-radius:99px; padding:5px 8px; background:#dbeafe; color:#1d4ed8; font-size:.7rem; font-weight:700; }
 .progress-label { display:flex; justify-content:space-between; margin:18px 0 5px; font-size:.8rem; color:#64748b; }.deadline { display:block; margin-top:10px; }
 .goals-empty { padding:30px; text-align:center; border:1px dashed #cbd5e1; border-radius:12px; }.goals-empty a { display:inline-block; margin-top:10px; }
+.bills-panel { margin-top:20px; }.bills-panel .panel-title { align-items:flex-start; }.bills-panel .panel-title h2 { margin-bottom:5px; }
+.bill-preview { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:15px; padding:14px 10px; border-top:1px solid #eef2f7; }
+.bill-preview div { display:flex; flex-direction:column; gap:4px; }.bill-preview small { color:#64748b; }.bill-preview.overdue { background:#fff7f7; }
+.overdue-tag { border-radius:99px; padding:5px 8px; background:#fee2e2; color:#b91c1c; font-size:.7rem; font-weight:700; }
 @media(max-width:900px) { .summary { grid-template-columns:1fr 1fr; }.dashboard-grid { grid-template-columns:1fr; } }
 @media(max-width:900px) { .goals-summary { grid-template-columns:repeat(2,1fr); }.goals-summary div { border:0; }.goals-list { grid-template-columns:1fr; } }
 @media(max-width:520px) { .summary,.goals-summary { grid-template-columns:1fr; } header,.goals-panel .panel-title { align-items:flex-start; flex-direction:column; gap:12px; } }
+@media(max-width:520px) { .bill-preview { grid-template-columns:1fr auto; }.bill-preview > strong { grid-column:1 / -1; } }
