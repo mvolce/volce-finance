@@ -1,0 +1,69 @@
+<section class="finance-page reports">
+  <header class="page-header">
+    <div><span>Análises</span><h1>Relatórios financeiros</h1><p>Explore seus resultados com filtros combinados.</p></div>
+    <button class="primary" (click)="exportCsv()" [disabled]="!filteredTransactions().length">Exportar CSV</button>
+  </header>
+
+  <div class="quick-periods">
+    <button (click)="applyQuickPeriod('current-month')">Mês atual</button><button (click)="applyQuickPeriod('previous-month')">Mês anterior</button>
+    <button (click)="applyQuickPeriod('last-3')">Últimos 3 meses</button><button (click)="applyQuickPeriod('last-6')">Últimos 6 meses</button>
+    <button (click)="applyQuickPeriod('current-year')">Ano atual</button><button (click)="applyQuickPeriod('all')">Todo o período</button>
+  </div>
+  <div class="filters card">
+    <label>Data inicial<input type="date" [value]="startDate()" (change)="setSignal('start',$event)"></label>
+    <label>Data final<input type="date" [value]="endDate()" (change)="setSignal('end',$event)"></label>
+    <label>Tipo<select [value]="type()" (change)="setType($any($event.target).value)"><option value="">Todos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></label>
+    <label>Carteira<select [value]="walletId()" (change)="setSignal('wallet',$event)"><option value="">Todas</option><option *ngFor="let item of store.wallets()" [value]="item.id">{{ item.name }}</option></select></label>
+    <label>Categoria<select [value]="categoryId()" (change)="setSignal('category',$event)"><option value="">Todas</option><option *ngFor="let item of compatibleCategories()" [value]="item.id">{{ item.name }}</option></select></label>
+    <label>Descrição<input type="search" [value]="text()" (input)="setSignal('text',$event)" placeholder="Buscar"></label>
+    <button (click)="clearFilters()">Limpar filtros</button>
+  </div>
+  <div class="notice" *ngIf="invalidRange()">A data inicial não pode ser posterior à data final.</div>
+
+  <div class="indicators">
+    <article class="card"><small>Receitas</small><strong class="positive">{{ totalIncome() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Despesas</small><strong class="negative">{{ totalExpense() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Saldo</small><strong>{{ periodBalance() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Taxa de economia</small><strong>{{ savingsRate() | number:'1.0-1' }}%</strong></article>
+    <article class="card"><small>Transações</small><strong>{{ filteredTransactions().length }}</strong></article>
+    <article class="card"><small>Ticket médio receitas</small><strong>{{ incomeAverage() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Ticket médio despesas</small><strong>{{ expenseAverage() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Maior receita</small><strong>{{ largestIncome() | currency:'BRL' }}</strong></article>
+    <article class="card"><small>Maior despesa</small><strong>{{ largestExpense() | currency:'BRL' }}</strong></article>
+  </div>
+
+  <div class="charts">
+    <article class="card chart monthly"><h2>Receitas e despesas por mês</h2><div class="legend"><i class="income-dot"></i> Receitas <i class="expense-dot"></i> Despesas</div>
+      <div class="chart-row" *ngFor="let item of monthlyTotals()"><span>{{ item.label }}</span><div class="bars"><div class="bar income-bar" [style.width.%]="barWidth(item.income,maxMonthly())" [title]="(item.income | currency:'BRL') || ''"></div><div class="bar expense-bar" [style.width.%]="barWidth(item.expense,maxMonthly())" [title]="(item.expense | currency:'BRL') || ''"></div></div></div>
+      <p class="empty" *ngIf="!monthlyTotals().length">Sem dados no período.</p>
+    </article>
+    <article class="card chart"><h2>Despesas por categoria</h2><div class="legend"><i class="expense-dot"></i> Valor por categoria</div>
+      <div class="chart-row" *ngFor="let item of expenseCategories()"><span>{{ item.name }}</span><div class="single-bar"><div class="bar expense-bar" [style.width.%]="barWidth(item.expense,maxExpenseCategory())"></div></div><b>{{ item.expense | currency:'BRL' }}</b></div>
+      <p class="empty" *ngIf="!expenseCategories().length">Sem despesas no período.</p>
+    </article>
+    <article class="card chart"><h2>Receitas por categoria</h2><div class="legend"><i class="income-dot"></i> Valor por categoria</div>
+      <div class="chart-row" *ngFor="let item of incomeCategories()"><span>{{ item.name }}</span><div class="single-bar"><div class="bar income-bar" [style.width.%]="barWidth(item.income,maxIncomeCategory())"></div></div><b>{{ item.income | currency:'BRL' }}</b></div>
+      <p class="empty" *ngIf="!incomeCategories().length">Sem receitas no período.</p>
+    </article>
+    <article class="card chart"><h2>Movimentação por carteira</h2><div class="legend"><i class="wallet-dot"></i> Entradas + saídas</div>
+      <div class="chart-row" *ngFor="let item of walletTotals()"><span>{{ item.name }}</span><div class="single-bar"><div class="bar wallet-bar" [style.width.%]="barWidth(item.total,maxWalletMovement())"></div></div><b>{{ item.total | currency:'BRL' }}</b></div>
+      <p class="empty" *ngIf="!walletTotals().length">Sem movimentações no período.</p>
+    </article>
+    <article class="card chart evolution"><h2>Evolução acumulada do saldo</h2><div class="legend"><i class="wallet-dot"></i> Saldo acumulado</div>
+      <div class="evolution-bars"><div class="evolution-point" *ngFor="let item of balanceEvolution()"><div class="vertical-bar" [class.negative-bar]="item.value < 0" [style.height.%]="barWidth(item.value < 0 ? -item.value : item.value,maxBalanceMagnitude())"></div><small>{{ item.date | date:'dd/MM':'UTC' }}</small><b>{{ item.value | currency:'BRL' }}</b></div></div>
+      <p class="empty" *ngIf="!balanceEvolution().length">Sem evolução no período.</p>
+    </article>
+  </div>
+
+  <div class="rankings">
+    <article class="card"><h2>Maiores despesas</h2><p *ngFor="let item of expenseCategories().slice(0,5)"><span>{{ item.name }}</span><b>{{ item.expense | currency:'BRL' }}</b></p><div class="empty" *ngIf="!expenseCategories().length">Sem dados.</div></article>
+    <article class="card"><h2>Maiores receitas</h2><p *ngFor="let item of incomeCategories().slice(0,5)"><span>{{ item.name }}</span><b>{{ item.income | currency:'BRL' }}</b></p><div class="empty" *ngIf="!incomeCategories().length">Sem dados.</div></article>
+    <article class="card"><h2>Carteiras mais movimentadas</h2><p *ngFor="let item of walletTotals().slice(0,5)"><span>{{ item.name }}</span><b>{{ item.total | currency:'BRL' }}</b></p><div class="empty" *ngIf="!walletTotals().length">Sem dados.</div></article>
+  </div>
+
+  <article class="card table-wrap"><h2 class="table-title">Transações filtradas</h2><table>
+    <thead><tr><th>Descrição</th><th>Data</th><th>Tipo</th><th>Categoria</th><th>Carteira</th><th>Valor</th></tr></thead>
+    <tbody><tr *ngFor="let item of filteredTransactions()"><td>{{ item.description }}</td><td>{{ item.date | date:'dd/MM/yyyy':'UTC' }}</td><td>{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</td><td>{{ store.categoryName(item.categoryId) }}</td><td>{{ store.walletName(item.walletId) }}</td><td [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.amount | currency:'BRL' }}</td></tr>
+    <tr *ngIf="!filteredTransactions().length"><td colspan="6" class="empty">Nenhuma transação encontrada.</td></tr></tbody>
+  </table></article>
+</section>

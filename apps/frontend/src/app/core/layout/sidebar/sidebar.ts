@@ -58,7 +58,7 @@ export class Sidebar {
     {
       label: 'Relatórios',
       icon: 'bar_chart',
-      disabled: true
+      route: '/reports'
     },
     {
       label: 'Configurações',
