@@ -11,6 +11,10 @@
       <span>Finance</span>
     </div>
 
+    <button type="button" class="sidebar-close" aria-label="Fechar menu principal" (click)="closed.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+
   </div>
 
   <div class="sidebar-menu">
@@ -25,6 +29,7 @@
         class="menu-item"
         [routerLink]="item.route"
         routerLinkActive="active"
+        (click)="closed.emit()"
       >
         <mat-icon>{{ item.icon }}</mat-icon>
         <span>{{ item.label }}</span>
@@ -47,11 +52,11 @@
   <div class="sidebar-footer">
 
     <div class="user-avatar">
-      MV
+      {{ initials() }}
     </div>
 
     <div class="user-info">
-      <strong>Matheus Volce</strong>
+      <strong>{{ settings.displayName() }}</strong>
       <span>Administrador</span>
     </div>
 

@@ -3,7 +3,7 @@
     <div><span>Financeiro</span><h1>Transações</h1><p>Gerencie receitas e despesas.</p></div>
     <button class="primary" (click)="open()" [disabled]="!store.wallets().length || !store.categories().length">Nova transação</button>
   </header>
-  <input class="search" type="search" placeholder="Buscar por descrição ou categoria" (input)="setSearch($event)">
+  <input class="search" type="search" aria-label="Buscar transações" placeholder="Buscar por descrição ou categoria" (input)="setSearch($event)">
   <div class="notice" *ngIf="!store.wallets().length || !store.categories().length">Cadastre ao menos uma carteira e uma categoria antes de criar transações.</div>
   <div class="card table-wrap">
     <table>
@@ -23,10 +23,10 @@
 </section>
 
 <div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
-  <form class="modal" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
-    <h2>{{ editingId() ? 'Editar' : 'Nova' }} transação</h2>
-    <div class="notice" *ngIf="formError()">{{ formError() }}</div>
-    <label>Descrição<input formControlName="description"><small *ngIf="form.controls.description.touched && form.controls.description.invalid">Informe ao menos 2 caracteres.</small></label>
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="transaction-dialog-title" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2 id="transaction-dialog-title">{{ editingId() ? 'Editar' : 'Nova' }} transação</h2>
+    <div class="notice" role="alert" *ngIf="formError()">{{ formError() }}</div>
+    <label>Descrição<input formControlName="description" autofocus><small *ngIf="form.controls.description.touched && form.controls.description.invalid">Informe ao menos 2 caracteres.</small></label>
     <div class="form-row">
       <label>Valor<input type="number" min="0.01" step="0.01" formControlName="amount"><small *ngIf="form.controls.amount.touched && form.controls.amount.invalid">Informe um valor positivo.</small></label>
       <label>Tipo<select formControlName="type"><option value="income">Receita</option><option value="expense">Despesa</option></select></label>

@@ -99,6 +99,9 @@ export class ReportsHome {
     this.type.set(value as TransactionType | '');
     if (this.categoryId() && !this.compatibleCategories().some(item => item.id === this.categoryId())) this.categoryId.set('');
   }
+  setTypeFromEvent(event: Event): void {
+    this.setType((event.target as HTMLSelectElement).value);
+  }
   buildCsv(): string {
     const escape = (value: string) => `"${value.replaceAll('"', '""')}"`;
     const lines = ['ID;Descrição;Tipo;Categoria;Carteira;Valor;Data'];

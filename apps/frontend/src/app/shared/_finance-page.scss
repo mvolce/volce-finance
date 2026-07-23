@@ -5,10 +5,12 @@ h1 { margin:5px 0; font-size:2rem; } p { margin:0; color:#64748b; }
 button { border:1px solid #dbe2ea; background:#fff; border-radius:9px; padding:9px 13px; cursor:pointer; }
 button.primary { background:#2563eb; color:#fff; border-color:#2563eb; font-weight:600; }
 button:disabled { opacity:.45; cursor:not-allowed; }
+button:not(:disabled):hover { border-color:#93c5fd; background:#eff6ff; }
+button.primary:not(:disabled):hover { background:#1d4ed8; color:#fff; }
 .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; box-shadow:0 5px 20px #0f172a0a; }
 .search { width:min(420px,100%); padding:12px 14px; border:1px solid #dbe2ea; border-radius:10px; margin-bottom:18px; }
 .notice { background:#fff7ed; color:#9a3412; padding:12px; border-radius:10px; margin-bottom:16px; }
-.table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; }
+.table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; } table { width:100%; border-collapse:collapse; }
 th,td { padding:15px; text-align:left; border-bottom:1px solid #eef2f7; white-space:nowrap; }
 th { color:#64748b; background:#f8fafc; font-size:.8rem; } .empty { text-align:center; color:#94a3b8; padding:35px; }
 .badge { background:#fee2e2; color:#b91c1c; border-radius:99px; padding:5px 9px; font-size:.75rem; font-weight:700; }
@@ -20,4 +22,11 @@ th { color:#64748b; background:#f8fafc; font-size:.8rem; } .empty { text-align:c
 .modal input,.modal select { padding:11px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
 .modal small { color:#b91c1c; }.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
-@media(max-width:700px) { .page-header { align-items:flex-start; flex-direction:column; }.form-row { grid-template-columns:1fr; } }
+@media(max-width:700px) {
+  .page-header { align-items:stretch; flex-direction:column; }
+  .page-header > button { width:100%; }
+  .form-row { grid-template-columns:1fr; }
+  .modal-backdrop { align-items:end; padding:0; }
+  .modal { width:100%; max-height:92vh; border-radius:18px 18px 0 0; padding:20px; }
+  .actions { min-width:max-content; }
+}

@@ -1,6 +1,6 @@
 <section class="finance-page">
   <header class="page-header"><div><span>Organização</span><h1>Categorias</h1><p>Classifique receitas e despesas.</p></div><button class="primary" (click)="open()">Nova categoria</button></header>
-  <div class="notice" *ngIf="message()">{{ message() }}</div>
+  <div class="notice" role="status" *ngIf="message()">{{ message() }}</div>
   <div class="card table-wrap"><table>
     <thead><tr><th>Nome</th><th>Tipo</th><th>Ações</th></tr></thead>
     <tbody><tr *ngFor="let item of store.categories()"><td>{{ item.name }}</td><td><span class="badge" [class.income]="item.type === 'income'">{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</span></td><td class="actions"><button (click)="open(item)">Editar</button><button (click)="remove(item.id)">Excluir</button></td></tr>
@@ -8,9 +8,9 @@
   </table></div>
 </section>
 <div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
-  <form class="modal" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
-    <h2>{{ editingId() ? 'Editar' : 'Nova' }} categoria</h2>
-    <label>Nome<input formControlName="name"><small *ngIf="form.controls.name.touched && form.controls.name.invalid">Informe ao menos 2 caracteres.</small></label>
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="category-dialog-title" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2 id="category-dialog-title">{{ editingId() ? 'Editar' : 'Nova' }} categoria</h2>
+    <label>Nome<input formControlName="name" autofocus><small *ngIf="form.controls.name.touched && form.controls.name.invalid">Informe ao menos 2 caracteres.</small></label>
     <label>Tipo<select formControlName="type"><option value="income">Receita</option><option value="expense">Despesa</option></select></label>
     <div class="modal-actions"><button type="button" (click)="showForm.set(false)">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
   </form>

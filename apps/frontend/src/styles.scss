@@ -37,6 +37,32 @@ body {
   height: 100%;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  &:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 600px) {
+  button {
+    min-height: 42px;
+  }
+}
+
 html[data-theme='dark'] {
   color-scheme: dark;
 

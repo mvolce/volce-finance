@@ -25,6 +25,10 @@ describe('Sidebar reports navigation', () => {
     await fixture.whenStable();
 
     const links = [...fixture.nativeElement.querySelectorAll('app-sidebar a')] as HTMLAnchorElement[];
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/dashboard', '/transactions', '/wallets', '/categories',
+      '/goals', '/bills', '/reports', '/settings'
+    ]);
     const reportsLink = links.find(link => link.getAttribute('href') === '/reports');
     expect(reportsLink).toBeTruthy();
     expect(reportsLink?.textContent).toContain('Relatórios');

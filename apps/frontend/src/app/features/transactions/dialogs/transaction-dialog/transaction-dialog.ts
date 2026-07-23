@@ -63,16 +63,9 @@ export class TransactionDialog {
 
   save(): void {
 
-    console.log('ENTROU NO SAVE');
-
     const data = this.form.getRawValue();
 
-    console.log('DADOS:', data);
-
-
     this.dialogRef.close(data);
-
-    console.log('FECHOU');
 
   }
 

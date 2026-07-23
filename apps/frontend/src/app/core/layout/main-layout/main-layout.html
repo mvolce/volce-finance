@@ -1,14 +1,19 @@
 <div class="layout">
 
-  <aside class="layout-sidebar">
+  <aside
+    class="layout-sidebar"
+    [class.open]="menuOpen()"
+    [attr.inert]="compactLayout() && !menuOpen() ? '' : null"
+    [attr.aria-hidden]="compactLayout() && !menuOpen()"
+  >
 
-    <app-sidebar></app-sidebar>
+    <app-sidebar (closed)="closeMenu()"></app-sidebar>
 
   </aside>
 
   <div class="layout-content">
 
-    <app-topbar></app-topbar>
+    <app-topbar (menuToggle)="toggleMenu()"></app-topbar>
 
     <main class="layout-page">
 
@@ -17,5 +22,13 @@
     </main>
 
   </div>
+
+  <button
+    *ngIf="menuOpen()"
+    type="button"
+    class="sidebar-backdrop"
+    aria-label="Fechar menu principal"
+    (click)="closeMenu()"
+  ></button>
 
 </div>

@@ -12,13 +12,13 @@
   <div class="filters card">
     <label>Data inicial<input type="date" [value]="startDate()" (change)="setSignal('start',$event)"></label>
     <label>Data final<input type="date" [value]="endDate()" (change)="setSignal('end',$event)"></label>
-    <label>Tipo<select [value]="type()" (change)="setType($any($event.target).value)"><option value="">Todos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></label>
+    <label>Tipo<select [value]="type()" (change)="setTypeFromEvent($event)"><option value="">Todos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></label>
     <label>Carteira<select [value]="walletId()" (change)="setSignal('wallet',$event)"><option value="">Todas</option><option *ngFor="let item of store.wallets()" [value]="item.id">{{ item.name }}</option></select></label>
     <label>Categoria<select [value]="categoryId()" (change)="setSignal('category',$event)"><option value="">Todas</option><option *ngFor="let item of compatibleCategories()" [value]="item.id">{{ item.name }}</option></select></label>
     <label>Descrição<input type="search" [value]="text()" (input)="setSignal('text',$event)" placeholder="Buscar"></label>
     <button (click)="clearFilters()">Limpar filtros</button>
   </div>
-  <div class="notice" *ngIf="invalidRange()">A data inicial não pode ser posterior à data final.</div>
+  <div class="notice" role="alert" *ngIf="invalidRange()">A data inicial não pode ser posterior à data final.</div>
 
   <div class="indicators">
     <article class="card"><small>Receitas</small><strong class="positive">{{ totalIncome() | currency:'BRL' }}</strong></article>

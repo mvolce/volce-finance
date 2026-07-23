@@ -1,6 +1,6 @@
 <section class="finance-page settings-page">
   <header class="page-header"><div><span>Sistema</span><h1>Configurações</h1><p>Personalize sua experiência e gerencie seus dados locais.</p></div></header>
-  <div class="success" *ngIf="message()">{{ message() }}</div><div class="notice" *ngIf="error()">{{ error() }}</div>
+  <div class="success" role="status" *ngIf="message()">{{ message() }}</div><div class="notice" role="alert" *ngIf="error()">{{ error() }}</div>
 
   <form [formGroup]="form" (ngSubmit)="save()">
     <section class="card settings-section"><div><h2>Perfil</h2><p>Como você deseja ser identificado no sistema.</p></div>

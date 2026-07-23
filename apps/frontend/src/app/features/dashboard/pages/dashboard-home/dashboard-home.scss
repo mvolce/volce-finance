@@ -25,3 +25,4 @@ progress { width:100%; height:8px; accent-color:#2563eb; }.empty { text-align:ce
 @media(max-width:900px) { .goals-summary { grid-template-columns:repeat(2,1fr); }.goals-summary div { border:0; }.goals-list { grid-template-columns:1fr; } }
 @media(max-width:520px) { .summary,.goals-summary { grid-template-columns:1fr; } header,.goals-panel .panel-title { align-items:flex-start; flex-direction:column; gap:12px; } }
 @media(max-width:520px) { .bill-preview { grid-template-columns:1fr auto; }.bill-preview > strong { grid-column:1 / -1; } }
+@media(max-width:520px) { .movement { align-items:flex-start; gap:12px; }.movement > strong { white-space:nowrap; }.goals-panel,.bills-panel { padding:16px; } }
