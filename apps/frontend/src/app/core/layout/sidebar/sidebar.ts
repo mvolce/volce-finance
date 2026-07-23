@@ -48,7 +48,7 @@ export class Sidebar {
     {
       label: 'Metas',
       icon: 'flag',
-      disabled: true
+      route: '/goals'
     },
     {
       label: 'Contas',

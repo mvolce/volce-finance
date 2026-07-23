@@ -7,9 +7,21 @@ export interface FinanceTransaction {
   id: string; description: string; amount: number; type: TransactionType;
   date: string; walletId: string; categoryId: string;
 }
+export interface FinancialGoal {
+  id: string;
+  name: string;
+  targetAmount: number;
+  currentAmount: number;
+  deadline: string;
+  createdAt: string;
+}
+export type GoalStatus = 'Em andamento' | 'Concluída' | 'Atrasada';
+export type GoalInput = Pick<FinancialGoal, 'name' | 'targetAmount' | 'currentAmount' | 'deadline'>;
+export interface GoalSaveResult { ok: boolean; error?: string; goal?: FinancialGoal; }
 interface FinanceData { wallets: Wallet[]; categories: Category[]; transactions: FinanceTransaction[]; }
 
 const STORAGE_KEY = 'volce-finance-data-v1';
+export const GOALS_STORAGE_KEY = 'volce-finance-goals-v1';
 const INITIAL_DATA: FinanceData = {
   wallets: [
     { id: 'wallet-main', name: 'Conta principal', initialBalance: 2500 },
@@ -29,6 +41,7 @@ const INITIAL_DATA: FinanceData = {
 @Injectable({ providedIn: 'root' })
 export class FinanceStore {
   private readonly state = signal<FinanceData>(this.load());
+  private readonly goalsState = signal<FinancialGoal[]>(this.loadGoals());
   readonly wallets = computed(() => this.state().wallets);
   readonly categories = computed(() => this.state().categories);
   readonly transactions = computed(() => [...this.state().transactions].sort((a, b) => b.date.localeCompare(a.date)));
@@ -36,6 +49,7 @@ export class FinanceStore {
   readonly expenses = computed(() => this.state().transactions.filter(item => item.type === 'expense').reduce((sum, item) => sum + item.amount, 0));
   readonly balance = computed(() => this.state().wallets.reduce((sum, item) => sum + item.initialBalance, 0) + this.income() - this.expenses());
   readonly movements = computed(() => this.state().transactions.length);
+  readonly goals = computed(() => [...this.goalsState()].sort((a, b) => a.deadline.localeCompare(b.deadline)));
 
   walletBalance(id: string): number {
     return (this.state().wallets.find(item => item.id === id)?.initialBalance ?? 0)
@@ -70,6 +84,53 @@ export class FinanceStore {
     this.update(data => ({ ...data, categories: data.categories.filter(item => item.id !== id) }));
     return true;
   }
+  saveGoal(value: GoalInput, id?: string): GoalSaveResult {
+    const normalized: GoalInput = {
+      name: value.name.trim(),
+      targetAmount: Number(value.targetAmount),
+      currentAmount: Number(value.currentAmount),
+      deadline: value.deadline
+    };
+    const error = this.validateGoal(normalized, id);
+    if (error) return { ok: false, error };
+    const existing = id ? this.goalsState().find(item => item.id === id) : undefined;
+    const goal: FinancialGoal = {
+      ...normalized,
+      id: existing?.id ?? this.createGoalId(),
+      createdAt: existing?.createdAt ?? new Date().toISOString()
+    };
+    this.goalsState.update(goals =>
+      existing ? goals.map(item => item.id === id ? goal : item) : [...goals, goal]
+    );
+    this.persistGoals();
+    return { ok: true, goal };
+  }
+  deleteGoal(id: string): void {
+    this.goalsState.update(goals => goals.filter(item => item.id !== id));
+    this.persistGoals();
+  }
+  goalProgress(goal: FinancialGoal): number {
+    return Math.min(100, goal.currentAmount / goal.targetAmount * 100);
+  }
+  goalRemaining(goal: FinancialGoal): number {
+    return Math.max(0, goal.targetAmount - goal.currentAmount);
+  }
+  goalStatus(goal: FinancialGoal, today = new Date().toISOString().slice(0, 10)): GoalStatus {
+    if (goal.currentAmount >= goal.targetAmount) return 'Concluída';
+    return goal.deadline < today ? 'Atrasada' : 'Em andamento';
+  }
+  validateGoal(value: GoalInput, id?: string): string | null {
+    const name = value.name.trim();
+    if (!name) return 'O nome é obrigatório.';
+    if (!Number.isFinite(value.targetAmount) || value.targetAmount <= 0) return 'O valor alvo deve ser maior que zero.';
+    if (!Number.isFinite(value.currentAmount) || value.currentAmount < 0) return 'O valor atual deve ser maior ou igual a zero.';
+    if (value.currentAmount > value.targetAmount) return 'O valor atual não pode superar o valor alvo.';
+    if (!this.isValidDate(value.deadline)) return 'Informe um prazo válido.';
+    if (this.goalsState().some(goal => goal.id !== id && goal.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase())) {
+      return 'Já existe uma meta com este nome.';
+    }
+    return null;
+  }
   private update(change: (data: FinanceData) => FinanceData): void {
     this.state.update(change);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state()));
@@ -79,5 +140,29 @@ export class FinanceStore {
       const saved = localStorage.getItem(STORAGE_KEY);
       return saved ? JSON.parse(saved) as FinanceData : INITIAL_DATA;
     } catch { return INITIAL_DATA; }
+  }
+  private persistGoals(): void {
+    localStorage.setItem(GOALS_STORAGE_KEY, JSON.stringify(this.goalsState()));
+  }
+  private loadGoals(): FinancialGoal[] {
+    try {
+      const saved = localStorage.getItem(GOALS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) as FinancialGoal[] : [];
+    } catch { return []; }
+  }
+  private createGoalId(): string {
+    let id: string;
+    let attempt = 0;
+    do {
+      id = `goal-${Date.now().toString(36)}-${crypto.randomUUID()}-${attempt++}`;
+    } while (this.goalsState().some(goal => goal.id === id));
+    return id;
+  }
+  private isValidDate(value: string): boolean {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return year > 0 && date.getUTCFullYear() === year
+      && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
   }
 }

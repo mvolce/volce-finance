@@ -6,6 +6,7 @@ import { DashboardHome } from './features/dashboard/pages/dashboard-home/dashboa
 import { TransactionsHome } from './features/transactions/pages/transactions-home/transactions-home';
 import { WalletsHome } from './features/wallets/wallets-home';
 import { CategoriesHome } from './features/categories/categories-home';
+import { GoalsHome } from './features/goals/goals-home';
 
 export const routes: Routes = [
 
@@ -25,6 +26,7 @@ export const routes: Routes = [
       },
       { path: 'wallets', component: WalletsHome },
       { path: 'categories', component: CategoriesHome },
+      { path: 'goals', component: GoalsHome },
 
       {
         path: '',

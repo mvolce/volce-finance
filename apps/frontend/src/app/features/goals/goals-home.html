@@ -1,0 +1,40 @@
+<section class="finance-page">
+  <header class="page-header">
+    <div><span>Planejamento</span><h1>Metas financeiras</h1><p>Acompanhe o progresso dos seus objetivos.</p></div>
+    <button class="primary" (click)="open()">Nova meta</button>
+  </header>
+
+  <div class="goals-grid" *ngIf="store.goals().length; else emptyState">
+    <article class="card goal-card" *ngFor="let goal of store.goals()">
+      <div class="goal-heading">
+        <div><small>Criada em {{ goal.createdAt | date:'dd/MM/yyyy' }}</small><h2>{{ goal.name }}</h2></div>
+        <span class="status" [class.completed]="store.goalStatus(goal) === 'Concluída'" [class.overdue]="store.goalStatus(goal) === 'Atrasada'">{{ store.goalStatus(goal) }}</span>
+      </div>
+      <div class="amounts"><strong>{{ goal.currentAmount | currency:'BRL' }}</strong><span>de {{ goal.targetAmount | currency:'BRL' }}</span></div>
+      <div class="progress-label"><span>Progresso</span><b>{{ store.goalProgress(goal) | number:'1.0-1' }}%</b></div>
+      <progress [value]="store.goalProgress(goal)" max="100"></progress>
+      <div class="details">
+        <span>Faltam <b>{{ store.goalRemaining(goal) | currency:'BRL' }}</b></span>
+        <span>Prazo <b>{{ goal.deadline | date:'dd/MM/yyyy':'UTC' }}</b></span>
+      </div>
+      <div class="actions"><button (click)="open(goal)">Editar</button><button (click)="remove(goal)">Excluir</button></div>
+    </article>
+  </div>
+  <ng-template #emptyState>
+    <div class="card empty-state"><span>🏁</span><h2>Nenhuma meta cadastrada</h2><p>Crie sua primeira meta para acompanhar a evolução do objetivo.</p><button class="primary" (click)="open()">Criar primeira meta</button></div>
+  </ng-template>
+</section>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
+  <form class="modal" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2>{{ editingId() ? 'Editar' : 'Nova' }} meta</h2>
+    <div class="notice" *ngIf="formError()">{{ formError() }}</div>
+    <label>Nome<input formControlName="name" maxlength="80"><small *ngIf="form.controls.name.touched && form.controls.name.invalid">Informe um nome válido.</small></label>
+    <div class="form-row">
+      <label>Valor alvo<input type="number" min="0.01" step="0.01" formControlName="targetAmount"><small *ngIf="form.controls.targetAmount.touched && form.controls.targetAmount.invalid">O valor alvo deve ser maior que zero.</small></label>
+      <label>Valor atual<input type="number" min="0" step="0.01" formControlName="currentAmount"><small *ngIf="form.controls.currentAmount.touched && form.controls.currentAmount.invalid">O valor atual não pode ser negativo.</small></label>
+    </div>
+    <label>Prazo<input type="date" formControlName="deadline"><small *ngIf="form.controls.deadline.touched && form.controls.deadline.invalid">Informe um prazo válido.</small></label>
+    <div class="modal-actions"><button type="button" (click)="showForm.set(false)">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
+  </form>
+</div>
