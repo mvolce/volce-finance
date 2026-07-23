@@ -19,26 +19,28 @@
       Menu principal
     </span>
 
-    <a
-      *ngFor="let item of menuItems"
-      class="menu-item"
-      [class.disabled]="item.disabled"
-      [routerLink]="item.route"
-      routerLinkActive="active"
-      [attr.aria-disabled]="item.disabled"
-      [attr.tabindex]="item.disabled ? -1 : 0"
-    >
+    <ng-container *ngFor="let item of menuItems">
+      <a
+        *ngIf="item.route; else disabledItem"
+        class="menu-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </a>
 
-      <mat-icon>
-        {{ item.icon }}
-      </mat-icon>
-
-      <span>
-        {{ item.label }}
-      </span>
-      <small *ngIf="item.disabled">Em breve</small>
-
-    </a>
+      <ng-template #disabledItem>
+        <span
+          class="menu-item disabled"
+          aria-disabled="true"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+          <small>Em breve</small>
+        </span>
+      </ng-template>
+    </ng-container>
 
   </div>
 

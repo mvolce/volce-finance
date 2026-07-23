@@ -88,6 +88,7 @@
   &.disabled {
     opacity: .45;
     pointer-events: none;
+    cursor: not-allowed;
   }
 
   small {
