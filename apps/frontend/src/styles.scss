@@ -4,9 +4,34 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'app/shared/finance-page';
+@use 'app/features/dashboard/pages/dashboard-home/dashboard-home';
+@use 'app/features/reports/reports-home';
 
 html {
   height: 100%;
+  --color-primary: #5b5bd6;
+  --color-primary-strong: #4338ca;
+  --color-primary-soft: #eef2ff;
+  --color-accent: #0ea5e9;
+  --color-success: #059669;
+  --color-success-soft: #dff7ec;
+  --color-danger: #e5484d;
+  --color-danger-soft: #ffebec;
+  --color-warning: #d97706;
+  --color-warning-soft: #fff3d6;
+  --color-info-soft: #e0f2fe;
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f9fd;
+  --color-border: #e3e7ef;
+  --color-text: #172033;
+  --color-muted: #687386;
+  --shadow-card: 0 10px 30px rgb(38 51 77 / 8%);
+  --shadow-card-hover: 0 16px 38px rgb(38 51 77 / 14%);
+  --gradient-primary: linear-gradient(135deg, #5b5bd6 0%, #7c3aed 100%);
+  --gradient-balance: linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #0ea5e9 100%);
+  --radius-card: 20px;
   @include mat.theme(
     (
       color: (
@@ -28,12 +53,107 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background:
+    radial-gradient(circle at 88% 0%, rgb(91 91 214 / 9%), transparent 30rem),
+    var(--color-bg);
+  color: var(--color-text);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 50%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 600px) {
+  button {
+    min-height: 42px;
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: #9292ff;
+  --color-primary-strong: #b8b8ff;
+  --color-primary-soft: #29294f;
+  --color-accent: #38bdf8;
+  --color-success: #34d399;
+  --color-success-soft: #123c32;
+  --color-danger: #fb7185;
+  --color-danger-soft: #4a2029;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #493713;
+  --color-info-soft: #12354a;
+  --color-bg: #0b1020;
+  --color-surface: #151c2f;
+  --color-surface-alt: #1a2338;
+  --color-border: #2b3853;
+  --color-text: #f1f5ff;
+  --color-muted: #a7b2c7;
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 24%);
+  --shadow-card-hover: 0 18px 42px rgb(0 0 0 / 34%);
+  --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --gradient-balance: linear-gradient(135deg, #3730a3, #5b21b6 55%, #0369a1);
+
+  body,
+  .layout,
+  .layout-page {
+    background: var(--color-bg) !important;
+    color: var(--color-text);
+  }
+
+  h1, h2, h3, strong, td, .profile-info strong, .topbar-title h1 {
+    color: var(--color-text);
+  }
+
+  input, select, textarea, button {
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    border-color: var(--color-border);
+  }
+
+  th, .goals-summary, .filters, .single-bar {
+    background: var(--color-surface-alt) !important;
+    color: var(--color-muted);
+  }
+
+  td, .movement, .bill-preview, .rankings p {
+    border-color: var(--color-border) !important;
+  }
+}
+
+html[data-show-values='false'] {
+  .positive, .negative, .income-text, .expense-text,
+  .summary article strong, .amounts, .bills-summary strong,
+  .indicators strong, .movement > strong, .goal-preview .goal-title span {
+    filter: blur(7px);
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

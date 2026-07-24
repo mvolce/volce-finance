@@ -3,10 +3,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 88px;
-  padding: 18px 32px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 84px;
+  padding: 16px clamp(20px,3vw,42px);
+  background: color-mix(in srgb,var(--color-surface) 88%,transparent);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 6px 20px rgb(38 51 77 / 5%);
+  backdrop-filter: blur(14px);
 }
 
 .topbar-title {
@@ -17,13 +22,15 @@
   span {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #2563eb;
+    color: var(--color-primary);
+    letter-spacing: .06em;
+    text-transform: uppercase;
   }
 
   h1 {
     margin: 0;
     font-size: 1.45rem;
-    color: #111827;
+    color: var(--color-text);
   }
 }
 
@@ -33,41 +40,23 @@
   gap: 16px;
 }
 
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 260px;
-  padding: 10px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #f9fafb;
-
-  mat-icon {
-    color: #9ca3af;
-  }
-
-  input {
-    width: 100%;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #111827;
-  }
-}
-
-.icon-button {
+.icon-button,
+.menu-button {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #4b5563;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
   cursor: pointer;
+}
+
+.menu-button {
+  display: none;
 }
 
 .notification-dot {
@@ -78,13 +67,17 @@
   height: 8px;
   border: 2px solid #ffffff;
   border-radius: 50%;
-  background: #ef4444;
+  background: var(--color-danger);
 }
 
 .profile {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 7px 10px 7px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-surface-alt);
 }
 
 .profile-avatar {
@@ -94,7 +87,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--gradient-primary);
   color: #ffffff;
   font-weight: 700;
 }
@@ -105,23 +98,29 @@
 
   strong {
     font-size: 0.9rem;
-    color: #111827;
+    color: var(--color-text);
   }
 
   span {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-muted);
   }
 }
 
 @media (max-width: 900px) {
-  .search-box,
   .profile-info {
     display: none;
   }
 
   .topbar {
     padding: 16px 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .menu-button {
+    display: flex;
+    flex: 0 0 auto;
   }
 }
 

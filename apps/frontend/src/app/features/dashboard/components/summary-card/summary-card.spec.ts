@@ -13,6 +13,9 @@ describe('SummaryCard', () => {
 
     fixture = TestBed.createComponent(SummaryCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('title', 'Saldo');
+    fixture.componentRef.setInput('value', 'R$ 10,00');
+    fixture.componentRef.setInput('icon', 'wallet');
     await fixture.whenStable();
   });
 

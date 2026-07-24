@@ -1,0 +1,21 @@
+<section class="finance-page">
+  <header class="page-header"><div><span>Organização</span><h1>Carteiras</h1><p>Acompanhe o saldo de cada conta.</p></div><button class="primary" (click)="open()">Nova carteira</button></header>
+  <div class="notice" role="status" *ngIf="message()">{{ message() }}</div>
+  <div class="wallet-grid">
+    <article class="card wallet" *ngFor="let item of store.wallets()">
+      <div><small>Carteira</small><h2>{{ item.name }}</h2></div>
+      <strong>{{ store.walletBalance(item.id) | currency:'BRL' }}</strong>
+      <p>Saldo inicial: {{ item.initialBalance | currency:'BRL' }}</p>
+      <div class="actions"><button class="action-edit" (click)="open(item)">Editar</button><button class="action-danger" (click)="remove(item.id)">Excluir</button></div>
+    </article>
+    <p class="empty" *ngIf="!store.wallets().length">Nenhuma carteira cadastrada.</p>
+  </div>
+</section>
+<div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2 id="wallet-dialog-title">{{ editingId() ? 'Editar' : 'Nova' }} carteira</h2>
+    <label>Nome<input formControlName="name" autofocus><small *ngIf="form.controls.name.touched && form.controls.name.invalid">Informe ao menos 2 caracteres.</small></label>
+    <label>Saldo inicial<input type="number" step="0.01" formControlName="initialBalance"></label>
+    <div class="modal-actions"><button type="button" (click)="showForm.set(false)">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
+  </form>
+</div>

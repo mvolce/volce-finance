@@ -1,20 +1,15 @@
 <header class="topbar">
 
+  <button type="button" class="menu-button" aria-label="Abrir menu principal" (click)="menuToggle.emit()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
   <div class="topbar-title">
-    <span>Visão geral</span>
-    <h1>Dashboard Financeiro</h1>
+    <span>Volce Finance</span>
+    <h1>{{ pageTitle() }}</h1>
   </div>
 
   <div class="topbar-actions">
-
-    <div class="search-box">
-      <mat-icon>search</mat-icon>
-
-      <input
-        type="text"
-        placeholder="Pesquisar..."
-      >
-    </div>
 
     <button
       type="button"
@@ -29,11 +24,11 @@
     <div class="profile">
 
       <div class="profile-avatar">
-        MV
+        {{ initials() }}
       </div>
 
       <div class="profile-info">
-        <strong>Matheus Volce</strong>
+        <strong>{{ settings.displayName() }}</strong>
         <span>Administrador</span>
       </div>
 

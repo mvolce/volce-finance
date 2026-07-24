@@ -1,32 +1,39 @@
-<section class="transactions-page">
-
-  <div class="page-header">
-
-    <div>
-
-      <span class="page-label">
-        Financeiro
-      </span>
-
-      <h1>
-        Transações
-      </h1>
-
-      <p>
-        Gerencie todas as receitas e despesas.
-      </p>
-
-    </div>
-
-    <app-button
-      label="Nova Transação"
-      (clicked)="openDialog()">
-    </app-button>
-
+<section class="finance-page">
+  <header class="page-header">
+    <div><span>Financeiro</span><h1>Transações</h1><p>Gerencie receitas e despesas.</p></div>
+    <button class="primary" (click)="open()" [disabled]="!store.wallets().length || !store.categories().length">Nova transação</button>
+  </header>
+  <input class="search" type="search" aria-label="Buscar transações" placeholder="Buscar por descrição ou categoria" (input)="setSearch($event)">
+  <div class="notice" *ngIf="!store.wallets().length || !store.categories().length">Cadastre ao menos uma carteira e uma categoria antes de criar transações.</div>
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Descrição</th><th>Categoria</th><th>Carteira</th><th>Data</th><th>Tipo</th><th>Valor</th><th>Ações</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let item of filtered()">
+          <td>{{ item.description }}</td><td>{{ store.categoryName(item.categoryId) }}</td><td>{{ store.walletName(item.walletId) }}</td>
+          <td>{{ item.date | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td><span class="badge" [class.income]="item.type === 'income'">{{ item.type === 'income' ? 'Receita' : 'Despesa' }}</span></td>
+          <td [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</td>
+          <td class="actions"><button class="action-edit" (click)="open(item)">Editar</button><button class="action-danger" (click)="remove(item.id)">Excluir</button></td>
+        </tr>
+        <tr *ngIf="!filtered().length"><td colspan="7" class="empty">Nenhuma transação encontrada.</td></tr>
+      </tbody>
+    </table>
   </div>
-
-  <app-transaction-filters></app-transaction-filters>
-
-  <app-transaction-table></app-transaction-table>
-
 </section>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="showForm.set(false)">
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="transaction-dialog-title" [formGroup]="form" (ngSubmit)="save()" (click)="$event.stopPropagation()">
+    <h2 id="transaction-dialog-title">{{ editingId() ? 'Editar' : 'Nova' }} transação</h2>
+    <div class="notice" role="alert" *ngIf="formError()">{{ formError() }}</div>
+    <label>Descrição<input formControlName="description" autofocus><small *ngIf="form.controls.description.touched && form.controls.description.invalid">Informe ao menos 2 caracteres.</small></label>
+    <div class="form-row">
+      <label>Valor<input type="number" min="0.01" step="0.01" formControlName="amount"><small *ngIf="form.controls.amount.touched && form.controls.amount.invalid">Informe um valor positivo.</small></label>
+      <label>Tipo<select formControlName="type"><option value="income">Receita</option><option value="expense">Despesa</option></select></label>
+    </div>
+    <label>Data<input type="date" formControlName="date"></label>
+    <label>Carteira<select formControlName="walletId"><option value="">Selecione</option><option *ngFor="let item of store.wallets()" [value]="item.id">{{ item.name }}</option></select></label>
+    <label>Categoria<select formControlName="categoryId"><option value="">Selecione</option><option *ngFor="let item of store.categories()" [value]="item.id" [disabled]="item.type !== form.controls.type.value">{{ item.name }} ({{ item.type === 'income' ? 'receita' : 'despesa' }})</option></select></label>
+    <div class="modal-actions"><button type="button" (click)="showForm.set(false)">Cancelar</button><button class="primary" type="submit">Salvar</button></div>
+  </form>
+</div>

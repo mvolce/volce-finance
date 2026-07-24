@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { SettingsStore } from '../../services/settings-store';
 
 interface MenuItem {
   label: string;
   icon: string;
-  route: string;
+  route?: string;
+  disabled?: boolean;
 }
 
 @Component({
@@ -22,6 +24,9 @@ interface MenuItem {
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
+  readonly closed = output<void>();
+  readonly settings = inject(SettingsStore);
+  readonly initials = computed(() => this.settings.displayName().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase());
 
   menuItems: MenuItem[] = [
     {

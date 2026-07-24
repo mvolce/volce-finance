@@ -7,15 +7,13 @@ import {
 } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
-import { Button } from '../../../../shared/components/button/button';
 
 @Component({
   selector: 'app-transaction-dialog',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule,
-    Button
+    ReactiveFormsModule
   ],
   templateUrl: './transaction-dialog.html',
   styleUrl: './transaction-dialog.scss'
@@ -65,16 +63,9 @@ export class TransactionDialog {
 
   save(): void {
 
-    console.log('ENTROU NO SAVE');
-
     const data = this.form.getRawValue();
 
-    console.log('DADOS:', data);
-
-
     this.dialogRef.close(data);
-
-    console.log('FECHOU');
 
   }
 

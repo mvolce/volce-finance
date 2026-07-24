@@ -1,27 +1,70 @@
 <section class="dashboard">
-
-  <app-summary-grid></app-summary-grid>
-
-  <div class="dashboard-content">
-
-    <div class="dashboard-main">
-
-      <app-financial-chart></app-financial-chart>
-
-      <app-recent-transactions></app-recent-transactions>
-
-    </div>
-
-    <div class="dashboard-sidebar">
-
-      <app-expense-categories></app-expense-categories>
-
-      <app-financial-goals></app-financial-goals>
-
-      <app-upcoming-bills></app-upcoming-bills>
-
-    </div>
-
+  <header><div><span>Visão geral</span><h1>Dashboard</h1><p>Seus números são atualizados automaticamente.</p></div><a routerLink="/transactions">Ver transações</a></header>
+  <div class="summary">
+    <article class="summary-balance"><div class="summary-icon"><mat-icon>account_balance_wallet</mat-icon></div><small>Saldo atual</small><strong>{{ store.balance() | currency:'BRL' }}</strong><em>Em {{ store.wallets().length }} carteira(s)</em></article>
+    <article class="summary-income"><div class="summary-icon"><mat-icon>trending_up</mat-icon></div><small>Receitas</small><strong class="positive">{{ store.income() | currency:'BRL' }}</strong><em>Total de entradas</em></article>
+    <article class="summary-expense"><div class="summary-icon"><mat-icon>trending_down</mat-icon></div><small>Despesas</small><strong class="negative">{{ store.expenses() | currency:'BRL' }}</strong><em>Total de saídas</em></article>
+    <article class="summary-savings"><div class="summary-icon"><mat-icon>savings</mat-icon></div><small>Economia</small><strong>{{ savingsRate() | number:'1.0-1' }}%</strong><em>{{ store.movements() }} movimento(s)</em></article>
   </div>
-
+  <section class="wallet-overview panel">
+    <div class="panel-title"><div><h2>Saldo por carteira</h2><p>Disponibilidade atual em cada carteira.</p></div><a routerLink="/wallets">Gerenciar</a></div>
+    <div class="wallet-overview-grid">
+      <article *ngFor="let wallet of store.wallets()">
+        <div class="wallet-mini-icon"><mat-icon>account_balance</mat-icon></div>
+        <div><small>{{ wallet.name }}</small><strong>{{ store.walletBalance(wallet.id) | currency:'BRL' }}</strong></div>
+      </article>
+      <p class="empty" *ngIf="!store.wallets().length">Nenhuma carteira cadastrada.</p>
+    </div>
+  </section>
+  <div class="dashboard-grid">
+    <article class="panel recent"><div class="panel-title"><h2>Movimentos recentes</h2><a routerLink="/transactions">Todos</a></div>
+      <div class="movement" *ngFor="let item of recentTransactions()">
+        <div><b>{{ item.description }}</b><small>{{ store.categoryName(item.categoryId) }} · {{ item.date | date:'dd/MM/yyyy':'UTC' }}</small></div>
+        <strong [class.positive]="item.type === 'income'" [class.negative]="item.type === 'expense'">{{ item.type === 'income' ? '+' : '-' }} {{ item.amount | currency:'BRL' }}</strong>
+      </div><p class="empty" *ngIf="!store.transactions().length">Nenhum movimento ainda.</p>
+    </article>
+    <article class="panel"><h2>Despesas por categoria</h2>
+      <div class="category" *ngFor="let item of expenseCategories()"><div><span>{{ item.name }}</span><b>{{ item.total | currency:'BRL' }}</b></div><progress [value]="item.total" [max]="store.expenses()"></progress></div>
+      <p class="empty" *ngIf="!expenseCategories().length">Sem despesas para analisar.</p>
+    </article>
+  </div>
+  <section class="goals-panel panel">
+    <div class="panel-title">
+      <div><h2>Metas financeiras</h2><p>Acompanhe seus principais objetivos.</p></div>
+      <a routerLink="/goals" data-testid="all-goals-link">Ver todas as metas</a>
+    </div>
+    <div class="goals-summary" *ngIf="goalsTotal()">
+      <div><small>Total</small><strong>{{ goalsTotal() }}</strong></div>
+      <div><small>Concluídas</small><strong>{{ completedGoals() }}</strong></div>
+      <div><small>Valor dos objetivos</small><strong>{{ goalsTargetAmount() | currency:'BRL' }}</strong></div>
+      <div><small>Valor acumulado</small><strong>{{ goalsCurrentAmount() | currency:'BRL' }}</strong></div>
+      <div><small>Progresso geral</small><strong>{{ overallGoalsProgress() | number:'1.0-1' }}%</strong></div>
+    </div>
+    <div class="goals-list" *ngIf="ongoingGoals().length; else goalsEmpty">
+      <article class="goal-preview" *ngFor="let goal of ongoingGoals()" data-testid="dashboard-goal">
+        <div class="goal-title">
+          <div><h3>{{ goal.name }}</h3><span>{{ goal.currentAmount | currency:'BRL' }} de {{ goal.targetAmount | currency:'BRL' }}</span></div>
+          <span class="goal-status">{{ store.goalStatus(goal) }}</span>
+        </div>
+        <div class="progress-label"><span>Progresso</span><b>{{ store.goalProgress(goal) | number:'1.0-1' }}%</b></div>
+        <progress [value]="store.goalProgress(goal)" max="100"></progress>
+        <small class="deadline">Prazo: {{ goal.deadline | date:'dd/MM/yyyy':'UTC' }}</small>
+      </article>
+    </div>
+    <ng-template #goalsEmpty>
+      <div class="goals-empty">
+        <p>{{ goalsTotal() ? 'Nenhuma meta em andamento.' : 'Nenhuma meta cadastrada.' }}</p>
+        <a routerLink="/goals">{{ goalsTotal() ? 'Consultar metas' : 'Criar primeira meta' }}</a>
+      </div>
+    </ng-template>
+  </section>
+  <section class="bills-panel panel">
+    <div class="panel-title"><div><h2>Próximas contas</h2><p>Compromissos pendentes por vencimento.</p></div><a routerLink="/bills" data-testid="all-bills-link">Ver todas</a></div>
+    <div class="bill-preview" *ngFor="let bill of upcomingBills()" data-testid="dashboard-bill" [class.overdue]="store.isBillOverdue(bill)">
+      <div><b>{{ bill.description }}</b><small>{{ bill.type === 'income' ? 'A receber' : 'A pagar' }} · {{ bill.dueDate | date:'dd/MM/yyyy':'UTC' }}</small></div>
+      <span class="overdue-tag" *ngIf="store.isBillOverdue(bill)">Vencida</span>
+      <strong [class.positive]="bill.type === 'income'" [class.negative]="bill.type === 'expense'">{{ bill.amount | currency:'BRL' }}</strong>
+    </div>
+    <div class="goals-empty" *ngIf="!upcomingBills().length"><p>Nenhuma conta pendente.</p><a routerLink="/bills">Cadastrar conta</a></div>
+  </section>
 </section>
